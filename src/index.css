@@ -53,3 +53,9 @@
         font-weight:400;
     }
 }
+
+@layer components{
+  .hover_animation{
+    @apply transition duration-500 hover:scale-110;
+  }
+}
