@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme{
+    --color-bg-main:#111827;
+    --color-bg-card:#1F2937;
+
+    --color-text-heading:#F9FAFB;
+    --color-text-normal:#D1D5DB;
+    --color-text-secondary:#9CA3AF;
+    --color-text-disabled:#6B7280;
+
+    --color-text-accent:#6366F1;
+    --color-text-success:#22C55E;
+    --color-text-warning:#F59E0B;
+    --color-text-danger:#EF4444;
+}
+
+@layer base{
+    body {
+        background-color:var(--color-bg-main);
+        color:var(--color-text-normal);
+        font-family:'Inter', sans-serif;
+        margin:0;
+        min-height:100vh;
+    }
+    h1{
+        font-size:2rem;
+        font-weight:700;
+    }
+    h2 {
+        font-size:1.5rem;
+        font-weight:600;
+    }
+
+    h3 {
+        font-size:1.125rem;
+        font-weight:600;
+    }
+
+    h4 {
+        font-size:1rem;
+        font-weight:500;
+    }
+
+    h5 {
+        font-size:0.875rem;
+        font-weight:500;
+    }
+
+    h6 {
+        font-size:0.75rem;
+        font-weight:400;
+    }
+}
