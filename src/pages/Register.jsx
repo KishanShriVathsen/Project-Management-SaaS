@@ -22,7 +22,8 @@ function Register(){
                     <div>
                         <p className='text-text-accent'>Forgot Password?</p>
                     </div>
-                    <button type='submit' className='bg-text-accent text-white p-2 rounded-sm '>Create Account</button>
+                    
+                   <Link to="/dashboard" className='bg-text-accent text-white p-2 rounded-sm  hover_animation text-center'><button type='submit'>Create Account</button></Link> 
                 </form>
             </div>
         </div>

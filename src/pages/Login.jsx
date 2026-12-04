@@ -28,7 +28,7 @@ function Login(){
                         </div>
                         <p className='text-text-accent'>Forgot Password?</p>
                     </div>
-                    <button type='submit' className='bg-text-accent text-white p-2 rounded-sm '>Login</button>
+                    <Link to="/dashboard" className='bg-text-accent text-white p-2 rounded-sm text-center hover_animation'><button type='submit' >Login</button></Link>
                 </form>
                 <div className='flex flex-col items-center gap-5'>
                     <div><p className='text-text-disabled mt-5'>Or Continue With</p></div>
