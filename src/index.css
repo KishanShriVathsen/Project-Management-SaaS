@@ -63,6 +63,6 @@
     @apply transition duration-500 hover:scale-105;
   }
   .glass_effect{
-    @apply backdrop-blur-md bg-white/10 border border-bg-card rounded-r-sm shadow-lg
+    @apply backdrop-blur-md bg-white/10 border border-bg-card rounded-sm shadow-lg
   }
 }
