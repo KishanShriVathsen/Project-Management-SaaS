@@ -1,5 +1,6 @@
 import Side_bar from "../components/Side_bar";
 import { Search,Bell,File,MoreVertical} from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Project(){
     const projects = [
@@ -38,7 +39,7 @@ function Project(){
             <div className="grid grid-cols-3 gap-5">
                 {projects.map((event,index)=>{
                 return(
-                    <div key={index} className="glass_effect p-4 flex flex-col gap-5">
+                    <Link to="/Project_Details" key={index} className="glass_effect p-4 flex flex-col gap-5">
                         <div className="flex justify-between">
                             <File size={25}/>
                             <MoreVertical size={25}/>
@@ -56,7 +57,7 @@ function Project(){
                             </div>
                             <p className="flex justify-end px-5">Due Dec 5</p>
                         </div>
-                    </div>
+                    </Link>
                 )
             })}
 
