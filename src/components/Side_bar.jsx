@@ -2,14 +2,14 @@ import{ LayoutDashboard,FolderKanban,ListChecks,Users,ChartNoAxesCombined,Bot,Se
 import { Link } from "react-router-dom";
 function Side_bar(){
     return(
-        <aside class="glass_effect w-[20%] h-[90vh] flex items-center fixed top-[5vh] left-0 ">
+        <aside className="glass_effect w-[20%] h-[90vh] flex items-center fixed top-[5vh] left-0 ">
             <div>
                 <ul className="flex flex-col gap-10 p-2 ml-2">
                     
                     <Link to="/dashboard" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><LayoutDashboard/><h3>DashBoard</h3></Link>
                     <Link to="/Project" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><FolderKanban/><h3>Project</h3></Link>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><ListChecks/><h3>My Task</h3></li>
-                    <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Users/><h3>Team</h3></li>
+                    <Link to="/Team" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Users/><h3>Team</h3></Link>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><ChartNoAxesCombined/><h3>Reports</h3></li>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Bot/><h3>ChatBot</h3></li>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Settings/><h3>Setting</h3></li>

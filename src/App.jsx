@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Project from "./pages/Project";
 import Project_Details from "./pages/Project_Details";
+import Team from "./pages/Team";
 function App(){
   return(
     <>
@@ -13,6 +14,7 @@ function App(){
         <Route path="/dashboard" element={<Dashboard/>}/>
         <Route path="/Project" element={<Project/>}/>
         <Route path="/Project_Details" element={<Project_Details/>}/>
+        <Route path="/Team" element={<Team/>}/>
       </Routes>
     </>
   )
