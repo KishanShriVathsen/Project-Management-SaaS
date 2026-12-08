@@ -1,7 +1,8 @@
 import Side_bar from "../components/Side_bar";
-import { File,ChartNoAxesCombined} from "lucide-react";
+import { File,ChartNoAxesCombined,ArrowLeft } from "lucide-react";
 import {PieChart,Pie,Cell,Tooltip,ResponsiveContainer,Legend,BarChart,Bar,XAxis,YAxis,CartesianGrid,LabelList} from "recharts";
 import { Label } from "recharts";
+import { Link } from "react-router-dom";
 function Reports(){
     const details=[
         {
@@ -40,6 +41,10 @@ function Reports(){
     return(
         <>
             <Side_bar/>
+            <Link to="/dashboard" className="flex items-center gap-2 mb-2 ">
+                    <ArrowLeft size={25}/>
+                    <p className="text-text-disabled">Back To DashBoard</p>
+                </Link>
             <div className="ml-[20%] flex flex-col gap-5 p-5">
                 <div className="flex justify-between items-center">
                     <h1>Reports & Analytics</h1>
