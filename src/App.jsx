@@ -6,6 +6,7 @@ import Project from "./pages/Project";
 import Project_Details from "./pages/Project_Details";
 import Team from "./pages/Team";
 import Tasks from "./pages/Tasks";
+import Reports from "./pages/Reports";
 function App(){
   return(
     <>
@@ -17,6 +18,7 @@ function App(){
         <Route path="/Project_Details" element={<Project_Details/>}/>
         <Route path="/Team" element={<Team/>}/>
         <Route path="/Tasks" element={<Tasks/>}/>
+        <Route path="/Reports" element={<Reports/>}/>
       </Routes>
     </>
   )
