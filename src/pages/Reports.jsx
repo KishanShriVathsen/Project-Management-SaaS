@@ -67,9 +67,9 @@ function Reports(){
                 </div>
     
                     
-                        <div className="grid grid-cols-[2fr_1fr]">
+                        <div className="grid grid-cols-[2fr_1fr] gap-5">
                             <div>
-                                <div className="glass_effect p-5 rounded-xl">
+                                <div className="glass_effect p-5 rounded-sm">
     
                                     <h2 className="text-lg font-semibold text-gray-100 mb-5">Tasks By Priority</h2>
     

@@ -11,7 +11,7 @@ function Side_bar(){
                     <Link to="/Tasks" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><ListChecks/><h3>My Task</h3></Link>
                     <Link to="/Team" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Users/><h3>Team</h3></Link>
                     <Link to="/Reports" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><ChartNoAxesCombined/><h3>Reports</h3></Link>
-                    <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Bot/><h3>ChatBot</h3></li>
+                    <Link to="/ChatBot" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Bot/><h3>ChatBot</h3></Link>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Settings/><h3>Setting</h3></li>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><LogOut/><h3>LogOut</h3></li>
                 </ul>
