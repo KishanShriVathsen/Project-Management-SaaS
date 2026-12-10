@@ -71,7 +71,9 @@ function Tasks(){
                             </div>
                         );
                     })}
-                    
+                    <div className="flex justify-center items-center">
+                        <h3 className="text-text-secondary">+Add Task</h3>
+                    </div>
                 </div>
                 <div className="glass_effect p-5 flex flex-col gap-5">
                     <div className="flex justify-between">
@@ -86,6 +88,9 @@ function Tasks(){
                             </div>
                         );
                     })}
+                    <div className="flex justify-center items-center">
+                        <h3 className="text-text-secondary">+Add Task</h3>
+                    </div>
                     
                 </div>
                 <div className="glass_effect p-5 flex flex-col gap-5">
@@ -101,6 +106,9 @@ function Tasks(){
                             </div>
                         );
                     })}
+                    <div className="flex justify-center items-center">
+                        <h3 className="text-text-secondary">+Add Task</h3>
+                    </div>
                     
                 </div>
             </div>

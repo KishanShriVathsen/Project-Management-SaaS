@@ -60,7 +60,6 @@ function Project(){
                     </Link>
                 )
             })}
-
             </div>
         </div>
         <Side_bar/>
