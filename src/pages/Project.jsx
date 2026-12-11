@@ -1,15 +1,22 @@
 import Side_bar from "../components/Side_bar";
 import { Search,Bell,File,MoreVertical} from "lucide-react";
-import { useState } from "react";
+import { useState,useEffect} from "react";
 import { Link } from "react-router-dom";
 
 function Project(){
-    const [projects,SetProject] = useState([
-        {name:"Project A",progress:70,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
-        {name:"Project B",progress:40,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
-        {name:"Project C",progress:90,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
-        {name:"Project D",progress:20,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"}
-    ]);
+    const [projects,SetProject] = useState(()=>{
+        const savedProjects = localStorage.getItem("projects");
+        return savedProjects?JSON.parse(savedProjects):[
+            {name:"Project A",progress:70,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
+            {name:"Project B",progress:40,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
+            {name:"Project C",progress:90,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
+            {name:"Project D",progress:20,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"}
+        ]
+    })
+    useEffect(()=>{
+        localStorage.setItem("projects", JSON.stringify(projects));
+    },[projects]);
+        
 
     const[NewProject,SetNewProject]=useState(
         {name:"",progress:0,description:"",Due_Date:""}
@@ -23,7 +30,7 @@ function Project(){
 
     function handelSubmit(e){
         e.preventDefault();
-        const Store_Project={name:NewProject.name,progress:0,description:NewProject.description,Due_Date:NewProject.Due_Date};
+        const Store_Project={name:NewProject.name,progress:NewProject.progress,description:NewProject.description,Due_Date:NewProject.Due_Date};
         if(EditMode){
             SetProject(prev=>prev.map((project,index)=>index===SelectedIndex?Store_Project:project));
         }
@@ -31,7 +38,7 @@ function Project(){
             SetProject(prev=>[...prev,Store_Project]);
         }
 
-        SetNewProject({ name: "", progress: NewProject.progress, description: "", Due_Date: ""});
+        SetNewProject({name:"",progress:NewProject.progress,description:"", Due_Date:""});
         SetEditMode(false);
         SetSelectedIndex(null);
         SetForm(false);
@@ -91,7 +98,7 @@ function Project(){
                             <p>Are you sure you want to delete this project?This action cannot be undone.</p>
                             <div className="flex justify-end gap-3">
                                 <button onClick={()=>SetDeleteIndex(null)} type="button" className="border p-2 rounded-sm" >Cancel</button>
-                                <button onClick={()=>{SetProject(prev =>prev.filter((project, index)=>index!==DeleteIndex));SetDeleteIndex(null);}}className="bg-text-danger p-2 rounded-sm" >Delete</button>
+                                <button onClick={()=>{SetProject(prev=>prev.filter((project,index)=>index!==DeleteIndex));SetDeleteIndex(null);}}className="bg-text-danger p-2 rounded-sm" >Delete</button>
                             </div>
                         </div>
                     </div>
@@ -101,10 +108,10 @@ function Project(){
                     <div key={index} className="glass_effect p-4 flex flex-col gap-5">
                         <div className="flex justify-between">
                             <File size={25}/>
-                            <div className="border" onClick={() => SetThree_Dots(three_Dots === index ? null : index)}>
+                            <div className="border" onClick={()=>SetThree_Dots(three_Dots===index?null:index)}>
                                 <MoreVertical size={25}/>
                             </div>
-                            {three_Dots === index&&(
+                            {three_Dots===index&&(
                                 <div className="absolute right-0 top-8 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
                                     <Link to="/Project_Details" className="border p-0.5 rounded-sm hover_animation">View Project</Link>
                                     <button onClick={()=>{SetSelectedIndex(index); SetNewProject({name: event.name,progress: event.progress,description: event.description,Due_Date: event.Due_Date});  SetEditMode(true); SetForm(true)}} className="border p-0.5 rounded-sm hover_animation">Edit Project</button>
