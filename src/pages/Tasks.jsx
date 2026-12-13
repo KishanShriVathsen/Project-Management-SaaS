@@ -58,9 +58,14 @@ function Tasks(){
     function handleDeleteTask(taskId) {
         setTasks(prev=>prev.filter(task=>task.id!==taskId));
         setTask_Menu(null);
-   }
+    }
    const [DeleteConfirm, SetDeleteConfirm] = useState(false);
-  const [SelectedDeleteTask, SetSelectedDeleteTask] = useState(null);
+   const [SelectedDeleteTask, SetSelectedDeleteTask] = useState(null);
+
+    function handleChangeStatus(taskId, newStatus) {
+        setTasks(prev=>prev.map(task=>task.id===taskId?{...task,status:newStatus}:task));
+        setTask_Menu(null);
+    }
     return(
         <>
         <Side_bar/>
@@ -87,7 +92,7 @@ function Tasks(){
                                 {Task_Menu===event.id&&(
                                             <div className="absolute right-0 top-15 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>{SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
-                                                <button  className="border p-0.5 rounded-sm hover_animation">Change Status</button>
+                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>handleChangeStatus(event.id,"progress")}>Change Status</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={() => {SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
                                 )}
@@ -119,7 +124,7 @@ function Tasks(){
                                 {Task_Menu===event.id&&(
                                             <div className="absolute right-0 top-15 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=> { SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
-                                                <button  className="border p-0.5 rounded-sm hover_animation">Change Status</button>
+                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>handleChangeStatus(event.id,"done")}>Change Status</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={() => {SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
                                 )}
@@ -153,7 +158,7 @@ function Tasks(){
                                 {Task_Menu===event.id&&(
                                             <div className="absolute right-0 top-15 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=> { SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
-                                                <button  className="border p-0.5 rounded-sm hover_animation">Change Status</button>
+                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>handleChangeStatus(event.id,"todo")}>Change Status</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={() => {SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
                                 )}
@@ -178,7 +183,7 @@ function Tasks(){
                         </div>
                         <div className="w-full flex flex-col gap-5">
                             <input type="text" placeholder="Enter New Task" required className="glass_effect p-2 rounded-sm hover_animation" value={NewTaskData.Info} onChange={(e)=>SetNewTaskData({...NewTaskData,Info:e.target.value})}/>
-                            <select className="glass_effect p-2 rounded-sm" value={NewTaskData.Level} onChange={(e)=>SetNewTaskData({ ...NewTaskData,Level:e.target.value})}>
+                            <select className="glass_effect p-2 rounded-sm" value={NewTaskData.Level} onChange={(e)=>SetNewTaskData({...NewTaskData,Level:e.target.value})}>
                                 <option value="Easy" className="bg-bg-main">Easy</option>
                                 <option value="Medium" className="bg-bg-main">Medium</option>
                                 <option value="Hard" className="bg-bg-main">Hard</option>
@@ -198,7 +203,7 @@ function Tasks(){
                         <p>Are you sure you want to delete this task?</p>
                         <div className="flex justify-end gap-3">
                             <button className="border p-2 rounded-sm" type="button" onClick={()=>{SetDeleteConfirm(false); SetSelectedDeleteTask(null); }}>Cancel</button>
-                            <button className="bg-text-danger p-2 rounded-sm" type="button" onClick={()=>{handleDeleteTask(SelectedDeleteTask);SetDeleteConfirm(false); SetSelectedDeleteTask(null); }}>Delete</button>
+                            <button className="bg-text-danger p-2 rounded-sm hover_animation" type="button" onClick={()=>{handleDeleteTask(SelectedDeleteTask);SetDeleteConfirm(false); SetSelectedDeleteTask(null); }}>Delete</button>
                         </div>
                     </div>
                 </div>
