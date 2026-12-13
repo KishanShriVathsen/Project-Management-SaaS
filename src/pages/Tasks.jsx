@@ -70,16 +70,10 @@ function Tasks(){
         <>
         <Side_bar/>
         <div className="ml-[20%] flex flex-col gap-5 px-5 mt-5">
-            <div className="flex justify-between">
                 <h1>Tasks Board</h1>
-                <button className="bg-text-accent rounded-sm p-2"><h2>Add +</h2></button>
-            </div>
-            <div className="grid grid-cols-3 gap-5 ">
+        <div className="grid grid-cols-3 gap-5 ">
                 <div className="glass_effect p-5 flex flex-col gap-5">
-                    <div className="flex justify-between">
-                        <h1>To Do</h1>
-                        <MoreVertical size={25}/>
-                    </div>
+                    <h1>To Do</h1>
                     {tasks.filter(task=>task.status==="todo").map((event,index)=>{
                         return(
                             <div key={index} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5">
@@ -108,10 +102,7 @@ function Tasks(){
                     </div>
                 </div>
                 <div className="glass_effect p-5 flex flex-col gap-5">
-                    <div className="flex justify-between">
-                        <h1>Progress</h1>
-                        <MoreVertical size={25}/>
-                    </div>
+                    <h1>Progress</h1>
                     {tasks.filter(task=>task.status==="progress").map((event,index)=>{
                         return(
                             <div  key={index} className="bg-black relative rounded-2xl p-5 flex flex-col gap-5">
@@ -142,10 +133,7 @@ function Tasks(){
                     
                 </div>
                 <div className="glass_effect p-5 flex flex-col gap-5">
-                    <div className="flex justify-between">
-                        <h1>Done</h1>
-                        <MoreVertical size={25}/>
-                    </div>
+                    <h1>Done</h1>
                     {tasks.filter(task=>task.status==="done").map((event,index)=>{
                         return(
                             <div key={index} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5">
