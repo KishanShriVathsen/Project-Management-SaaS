@@ -1,35 +1,23 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import Side_bar from "../components/Side_bar";
 import { MoreVertical} from "lucide-react";
 function Tasks(){
-        const[tasks,setTasks]=useState([
-        {
-            id: 1,
-            Info:"Design a Landing Page",
-            Level:"Hard",
-            date:"2026-12-15",
-            status:"todo"
-        },
-        {
-            id: 2,
-            Info:"Create Login Page",
-            Level:"Medium",
-            date:"2026-12-16",
-            status:"progress"
-        },
-        {
-            id: 3,
-            Info:"Create Navbar",
-            Level:"Easy",
-            date:"2026-12-17",
-            status:"done"
-        }
-        ]);
-        const [NewTaskData,SetNewTaskData]=useState({
+        const [tasks,setTasks] = useState(()=>{
+            const savedTasks = localStorage.getItem("tasks");
+                return savedTasks ? JSON.parse(savedTasks) : [];
+            }
+        );
+        const [projects]=useState(()=>{const savedProjects=localStorage.getItem("projects");
+            return savedProjects?JSON.parse(savedProjects):[]
+
+        });
+        useEffect(()=>{localStorage.setItem("tasks",JSON.stringify(tasks));},[tasks]);
+        const[NewTaskData,SetNewTaskData]=useState({
             Info:"",
             Level:"Easy",
             date:"",
-            status:"todo"
+            status:"todo",
+            project: ""
         });
     const[NewTask,SetNewTask]=useState(false);
     function handleSubmit(e) {
@@ -45,7 +33,8 @@ function Tasks(){
             Info: "",
             Level: "Easy",
             date: "",
-            status: "todo"
+            status: "todo",
+            project: ""
         });
         SetNewTask(false);
         SetEditMode(false);
@@ -85,7 +74,7 @@ function Tasks(){
                                 </div>
                                 {Task_Menu===event.id&&(
                                             <div className="absolute right-0 top-15 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
-                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>{SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
+                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>{SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status,project: event.project || ""});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>handleChangeStatus(event.id,"progress")}>Change Status</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={() => {SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
@@ -98,7 +87,7 @@ function Tasks(){
                         );
                     })}
                     <div className="flex justify-center items-center">
-                        <h3 className="text-text-secondary cursor-pointer" onClick={()=>{SetNewTaskData({Info:"",Level:"Easy",date:"",status:"todo"});SetEditMode(false);SetSelectedTask(null); SetNewTask(true);}}>+Add Task</h3>
+                        <h3 className="text-text-secondary cursor-pointer" onClick={()=>{SetNewTaskData({Info:"",Level:"Easy",date:"",status:"todo",project: ""});SetEditMode(false);SetSelectedTask(null); SetNewTask(true);}}>+Add Task</h3>
                     </div>
                 </div>
                 <div className="glass_effect p-5 flex flex-col gap-5">
@@ -114,7 +103,7 @@ function Tasks(){
                                 </div>
                                 {Task_Menu===event.id&&(
                                             <div className="absolute right-0 top-15 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
-                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=> { SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
+                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=> { SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status,project: event.project || ""});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>handleChangeStatus(event.id,"done")}>Change Status</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={() => {SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
@@ -128,7 +117,7 @@ function Tasks(){
                         );
                     })}
                     <div className="flex justify-center items-center">
-                        <h3 className="text-text-secondary cursor-pointer" onClick={()=>{SetNewTaskData({Info:"",Level:"Easy",date:"",status:"progress"});SetEditMode(false);SetSelectedTask(null); SetNewTask(true);}}>+Add Task</h3>
+                        <h3 className="text-text-secondary cursor-pointer" onClick={()=>{SetNewTaskData({Info:"",Level:"Easy",date:"",status:"progress",project: ""});SetEditMode(false);SetSelectedTask(null); SetNewTask(true);}}>+Add Task</h3>
                     </div>
                     
                 </div>
@@ -145,7 +134,7 @@ function Tasks(){
                                 </div>
                                 {Task_Menu===event.id&&(
                                             <div className="absolute right-0 top-15 bg-black p-3 rounded-md z-20 flex flex-col gap-5">
-                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=> { SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
+                                                <button className="border p-0.5 rounded-sm hover_animation" onClick={()=> { SetSelectedTask(event.id); SetNewTaskData({Info: event.Info,Level: event.Level,date: event.date,status: event.status,project: event.project || ""});SetEditMode(true);SetNewTask(true);setTask_Menu(null);}}>Edit Task</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>handleChangeStatus(event.id,"todo")}>Change Status</button>
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={() => {SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
@@ -158,7 +147,7 @@ function Tasks(){
                         );
                     })}
                     <div className="flex justify-center items-center">
-                        <h3 className="text-text-secondary cursor-pointer" onClick={() => {SetNewTaskData({Info: "",Level: "Easy",date: "",status: "done"});SetEditMode(false);SetSelectedTask(null);SetNewTask(true);}}>+Add Task</h3>
+                        <h3 className="text-text-secondary cursor-pointer" onClick={() => {SetNewTaskData({Info: "",Level: "Easy",date: "",status: "done",project: ""});SetEditMode(false);SetSelectedTask(null);SetNewTask(true);}}>+Add Task</h3>
                     </div>
                 </div>
             </div>
@@ -175,6 +164,14 @@ function Tasks(){
                                 <option value="Easy" className="bg-bg-main">Easy</option>
                                 <option value="Medium" className="bg-bg-main">Medium</option>
                                 <option value="Hard" className="bg-bg-main">Hard</option>
+                            </select>
+                            <select className="glass_effect p-2 rounded-sm" value={NewTaskData.project} onChange={(e)=>SetNewTaskData({ ...NewTaskData, project: e.target.value })} >
+                                <option value="">Select Project</option>
+                                {projects.map((project,index)=>(
+                                    <option key={index} value={project.name}>
+                                        {project.name}
+                                    </option>
+                                ))}
                             </select>
                             <input type="date" required className="glass_effect p-2 rounded-sm" value={NewTaskData.date} onChange={(e)=>SetNewTaskData({...NewTaskData,date: e.target.value})}/>
                             <button type="submit" required className="bg-text-accent rounded-sm px-5 h-10 hover_animation cursor-pointer">{EditMode ? "Update Task" : "Create Task"}</button>

@@ -1,27 +1,148 @@
 import Side_bar from "../components/Side_bar";
 import bot from "../assets/bot.png";
+import { useState } from "react";
+import { SendHorizonal } from "lucide-react";
 function ChatBot(){
+    const[selectedProject,setSelectedProject]=useState("All Projects");
+    const [projects, setProjects] = useState(() => {
+    const savedProjects = localStorage.getItem("projects");
+    return savedProjects ? JSON.parse(savedProjects) : [];
+    });
+    const suggestions=selectedProject==="All Projects"?["Show My Tasks", "Summarize Workspace", "New Idea"]:["Show Project Tasks", "Summarize Project", "Project Suggestions"];
+    const [selectSuggestions,SetselectSuggestions]=useState("");
+    
+async function handleSend() {
+    const currentMessage=selectSuggestions.trim();
+    const currentProject=projects.find((project)=>project.name===selectedProject);
+    const projectContext=selectedProject==="All Projects"?projects:currentProject;
+    // Get saved tasks from localStorage
+    const savedTasks = localStorage.getItem("tasks");
+    
+    const allTasks = savedTasks ? JSON.parse(savedTasks) : [];
+    
+    // Get tasks based on selected project
+    const taskContext =
+        selectedProject==="All Projects"?allTasks:allTasks.filter(
+                (task)=>task.project===selectedProject
+            );
+            console.log("Total Tasks:", allTasks.length);
+            console.log("Filtered Tasks:", taskContext);
+        
+        if (!currentMessage||loading) return;
+        
+        // Display user's message
+        setMessages(prev=>[...prev,{
+            id: Date.now(),
+            text: currentMessage,
+            sender: "user"
+        }]);
+
+    SetselectSuggestions("");
+    SetShow(false);
+    setLoading(true);
+    console.log("Selected Project:", selectedProject);
+    console.log("Project Context:", projectContext);
+    console.log("Task Context:", taskContext);
+
+    try {
+        // Send message to our Vercel backend
+        const response=await fetch("/api/chat",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                message:currentMessage,
+                project:selectedProject,
+                projectContext:projectContext,
+                taskContext: taskContext
+            })
+        });
+
+        const data=await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error||"Something went wrong");
+        }
+
+        // Display Gemini's response
+        setMessages(prev=>[...prev,{
+            id:Date.now()+1,
+            text:data.reply,
+            sender:"bot"
+        }]);
+
+    } 
+    catch(error){
+        console.error("ChatError:",error);
+        setMessages(prev=>[...prev,{
+            id:Date.now()+1,
+            text:"Sorry, I couldn't generate a response. Please try again.",
+            sender:"bot"
+        }]);
+
+    } 
+    finally{
+        setLoading(false);
+    }
+}
+
+    const [messages,setMessages]=useState([]);
+    const [loading, setLoading] = useState(false);
+    const[show,SetShow]=useState(true);
     return(
         <>
         <Side_bar/>
         <div>
-            <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen">
+            <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative">
                 <div>
-                    <h1>Ai Assistant</h1>
-                    <div className="glass_effect flex items-center">
-                        <img src={bot} alt="bot" className="w-50" />
-                        <div>
-                            <h2>"Hi! I'm your AI Assistant. I can help you manage projects, track tasks, and improve your productivity. What would you like to know</h2>
-                        </div>
+                    <div className="flex gap-5">
+                        <h1>Ai Assistant</h1>
+                        <select value={selectedProject} onChange={(e)=>setSelectedProject(e.target.value)}>
+                            <option value="All Projects">All Projects</option>
+                            {projects.map((project,index)=>(
+                                <option key={index} value={project.name}>
+                                    {project.name}
+                                </option>
+                            ))}
+                        </select>
                     </div>
-                    <div className="flex  justify-around mt-5">
-                        <div className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer"> <h2>Show My Task</h2></div>
-                        <div className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer"> <h2>Summarize Project</h2></div>
-                        <div className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer"> <h2>New Idea</h2></div>
-                    </div>
+                    {show &&(
+                        <>
+                            <div className="glass_effect flex items-center mt-20">
+                                <img src={bot} alt="bot" className="w-50" />
+                                <button>
+                                    <h2>{selectedProject==="All Projects"?"Hi! Im your AI Assistant.I can help you manage projects, track tasks, and improve your productivity. What would you like to know":`I'm ready to help you with ${selectedProject}`}</h2>
+                                </button>
+                            </div>
+                            <div className="flex  justify-around mt-5">
+                                {suggestions.map((text,index)=>(
+                                    <div key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer"><h2>{text}</h2></div>
+                                ))}
+                            </div>
+                        </>  
+                    )
+                    }
+                    
+                    
                 </div>
-                <div className="mt-auto flex justify-center pb-5">
-                    <input className=" w-[90%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Ask anything about your workspace..."/>
+                <div className="flex flex-col gap-4">
+                    {messages.map((event) => (
+                        <div key={event.id}className={`${event.sender === "user"?"self-end bg-text-accent rounded-l-xl rounded-tr-xl":"self-start bg-bg-card rounded-r-xl rounded-tl-xl"} w-fit max-w-[70%] min-w-0 p-3 [overflow-wrap:anywhere]`}>
+                            <h5>{event.text}</h5>
+                        </div>
+                    ))}
+                
+                    {loading && (
+                        <div className="self-start bg-bg-card p-3 rounded-r-xl rounded-tl-xl">
+                            <h5>Gemini is thinking...</h5>
+                        </div>
+                    )}
+                </div>
+
+                <div className="mt-auto flex justify-center pb-5 gap-6">
+                    <input className=" w-[90%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Ask anything about your workspace..." value={selectSuggestions} onChange={(e) => SetselectSuggestions(e.target.value)}/>
+                    <button onClick={handleSend} disabled={loading||!selectSuggestions.trim()} className="hover_animation cursor-pointer active:scale-80 disabled:opacity-50"><SendHorizonal size={35}/></button>
                 </div>
             </div>
         </div>

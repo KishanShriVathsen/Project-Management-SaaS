@@ -6,12 +6,7 @@ import { Link } from "react-router-dom";
 function Project(){
     const [projects,SetProject] = useState(()=>{
         const savedProjects = localStorage.getItem("projects");
-        return savedProjects?JSON.parse(savedProjects):[
-            {name:"Project A",progress:70,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
-            {name:"Project B",progress:40,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
-            {name:"Project C",progress:90,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"},
-            {name:"Project D",progress:20,description:"Build A Morden Website Which Should Be Heplful For Real Time Solution",Due_Date:"2026-06-01"}
-        ]
+        return savedProjects?JSON.parse(savedProjects):[];
     })
     useEffect(()=>{
         localStorage.setItem("projects", JSON.stringify(projects));
