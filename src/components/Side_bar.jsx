@@ -1,6 +1,19 @@
 import{ LayoutDashboard,FolderKanban,ListChecks,Users,ChartNoAxesCombined,Bot,Settings,LogOut} from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { supabase } from "../supabaseClient";
 function Side_bar(){
+    const navigate = useNavigate();
+
+    async function handleLogout() {
+        const {error}=await supabase.auth.signOut();
+    
+        if (error){
+            console.log(error.message);
+            return;
+        }
+    
+        navigate("/");
+    }
     return(
         <aside className="glass_effect w-[20%] h-[90vh] flex items-center fixed top-[5vh] left-0 ">
             <div>
@@ -13,7 +26,7 @@ function Side_bar(){
                     <Link to="/Reports" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><ChartNoAxesCombined/><h3>Reports</h3></Link>
                     <Link to="/ChatBot" className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Bot/><h3>ChatBot</h3></Link>
                     <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><Settings/><h3>Setting</h3></li>
-                    <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer"><LogOut/><h3>LogOut</h3></li>
+                    <li className="hover_animation flex gap-2 hover:text-text-accent cursor-pointer" onClick={handleLogout}><LogOut/><h3>LogOut</h3></li>
                 </ul>
                    
         

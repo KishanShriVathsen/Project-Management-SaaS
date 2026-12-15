@@ -8,19 +8,20 @@ import Team from "./pages/Team";
 import Tasks from "./pages/Tasks";
 import Reports from "./pages/Reports";
 import ChatBot from "./pages/ChatBot";
+import ProtectedRoute from "./components/ProtectedRoute";
 function App(){
   return(
     <>
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard/>}/>
-        <Route path="/Project" element={<Project/>}/>
-        <Route path="/Project_Details" element={<Project_Details/>}/>
-        <Route path="/Team" element={<Team/>}/>
-        <Route path="/Tasks" element={<Tasks/>}/>
-        <Route path="/Reports" element={<Reports/>}/>
-        <Route path="/ChatBot" element={<ChatBot/>}/>
+        <Route path="/Project" element={<ProtectedRoute><Project/></ProtectedRoute>}/>
+        <Route path="/Project_Details" element={<ProtectedRoute><Project_Details/></ProtectedRoute>}/>
+        <Route path="/Team" element={<ProtectedRoute><Team/></ProtectedRoute>}/>
+        <Route path="/Tasks" element={<ProtectedRoute><Tasks/></ProtectedRoute>}/>
+        <Route path="/Reports" element={<ProtectedRoute><Reports/></ProtectedRoute>}/>
+        <Route path="/ChatBot" element={<ProtectedRoute><ChatBot/></ProtectedRoute>}/>
+        <Route path="/dashboard" element={<ProtectedRoute> <Dashboard /></ProtectedRoute>}/>
       </Routes>
     </>
   )

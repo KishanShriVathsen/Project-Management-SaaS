@@ -1,7 +1,11 @@
 import Side_bar from "../components/Side_bar";
 import { Search,Bell,ChartNoAxesCombined,FolderKanban,ListChecks,CircleCheck,Clock,CheckCircle,UserPlus,CalendarClock  } from "lucide-react";
 import {LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer} from "recharts";
+import { useEffect } from "react";
+import { supabase } from "../supabaseClient";
+import {useNavigate } from "react-router-dom";
 function Dashboard(){
+    const navigate=useNavigate();
     const chartData = [
         { day: "Mon", tasks: 5 },
         { day: "Tue", tasks: 8 },
@@ -11,6 +15,36 @@ function Dashboard(){
         { day: "Sat", tasks: 12 },
         { day: "Sun", tasks: 9 }
     ];
+    useEffect(()=>{
+        async function checkSession(){
+            const{data,error}=await supabase.auth.getSession();
+
+            if(error){
+                console.log(error.message);
+                return error;
+            }
+            console.log(data.session);
+            if(data.session) {
+                console.log("User is logged in");
+            }
+            else{
+                console.log("User is not logged in");
+                navigate("/");
+            }
+        }
+        const {data:{subscription}}=
+        supabase.auth.onAuthStateChange((event,session)=>{
+            if(event==="SIGNED_OUT" || session==null){
+                navigate("/");
+            }
+        });
+
+        checkSession();
+        return () => {
+            subscription.unsubscribe();
+        };
+        
+    },[navigate]);
     return(
         <>
         <div className="flex justify-center items-center mt-2  h-[10vh] ">
