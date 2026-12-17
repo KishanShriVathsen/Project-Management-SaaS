@@ -11,7 +11,7 @@ function Tasks(){
                 const {data:taskData,error:taskError}=await supabase .from("tasks") .select("*") .order("created_at", { ascending: false });
 
                 if (taskError){
-                    console.log("Error fetching tasks:", taskError.message);
+                  
                     return;
                 }
 
@@ -20,7 +20,7 @@ function Tasks(){
                 const {data:projectData,error:projectError}=await supabase .from("projects") .select("*") .order("created_at", { ascending: false });
 
                 if (projectError) {
-                    console.log("Error fetching projects:", projectError.message);
+                  
                     return;
                 }
 
@@ -41,7 +41,7 @@ function Tasks(){
         const {data:{user},error:userError}=await supabase.auth.getUser();
 
         if (userError || !user) {
-            console.log("Authentication error:", userError?.message);
+           
             return;
         }
 
@@ -54,7 +54,7 @@ function Tasks(){
             .single();
 
         if (error) {
-            console.log("Status update error:", error.message);
+           
             return;
         }
 
@@ -62,7 +62,7 @@ function Tasks(){
 
         setTask_Menu(null);
 
-        console.log("Task status updated:", data);
+      
     }
 
     async function handleSubmit(e) {
@@ -71,7 +71,7 @@ function Tasks(){
         const{data:{user},error:userError}=await supabase.auth.getUser();
 
         if (userError || !user) {
-            console.log("Authentication error:", serError?.message);
+           
             return;
         }
 
@@ -93,7 +93,7 @@ function Tasks(){
                 .single();
 
             if (error) {
-                console.log("Update error:",error.message);
+                
                 return;
             }
 
@@ -116,7 +116,7 @@ function Tasks(){
                 .single();
 
             if (error) {
-                console.log("Insert error:", error.message);
+              
                 return;
             }
 
@@ -152,7 +152,7 @@ function Tasks(){
         const {data:{user},error:userError}=await supabase.auth.getUser();
 
         if (userError||!user) {
-            console.log("Authentication error:", userError?.message);
+          
             return;
         }
 
@@ -164,12 +164,12 @@ function Tasks(){
             .select();
 
         if (error){
-            console.log("Delete error:", error.message);
+           
             return;
         }
 
         if (!data||data.length===0) {
-            console.log("No task deleted.");
+           
             return;
         }
 
@@ -179,7 +179,7 @@ function Tasks(){
         SetDeleteConfirm(false);
         SetSelectedDeleteTask(null);
         setTask_Menu(null);
-        console.log("Task deleted successfully!");
+      
     }
 
     return(

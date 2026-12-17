@@ -2,88 +2,124 @@ import { Link } from "react-router-dom";
 import Side_bar from "../components/Side_bar";
 import { ArrowLeft,MoreVertical} from "lucide-react";
 import { useState,useEffect} from "react";
+import { supabase } from "../supabaseClient";
 function Team(){
-    const [teamDetails,setTeamDetails]=useState([
-        {
-            id:1,
-            name:"Project A",
-            Role:"FrontEnd Developer",
-            Gamil:"Project_A@gmail.com"
-        },
-        {
-            id:2,
-            name:"Project B",
-            Role:"BackEnd Developer",
-            Gamil:"Project_B@gmail.com"
-        },
-        {
-            id:3,
-            name:"Project C",
-            Role:"Senior Developer",
-            Gamil:"Project_C@gmail.com"
-        },
-        {
-            id:4,
-            name:"Project D",
-            Role:"Team Lead",
-            Gamil:"Project_D@gmail.com"
-        }
-    ]);
+    const [teamDetails,setTeamDetails]=useState([]);
     const [NewMemberData, SetNewMemberData] = useState({
         name: "",
-        Role: "",
-        Gamil: ""
+        role: "",
+        email: ""
     });
     const[newMember,SetNewMember]=useState(false);
-    function handleAddMember(e){
-        e.preventDefault();
+   async function handleAddMember(e) {
+    e.preventDefault();
 
-        const newMember={
-            ...NewMemberData,
-            id: Date.now()
-        };
+    const { data: { user }, error: userError } =
+        await supabase.auth.getUser();
 
-        setTeamDetails(prev=>[...prev, newMember]);
-
-        SetNewMemberData({
-            name: "",
-            Role: "",
-            Gamil: ""
-        });
-
-        SetNewMember(false);
+    if (userError || !user) {
+       
+        return;
     }
-    function handleDeleteMember(memberId) {
-        setTeamDetails(prev=>prev.filter(member=>member.id!==memberId));
+
+    const { error } = await supabase
+        .from("team_members")
+        .insert([
+            {
+                user_id: user.id,
+                name: NewMemberData.name,
+                role: NewMemberData.role,
+                email: NewMemberData.email
+            }
+        ]);
+
+    if (error) {
+        
+        return;
+    }
+
+    await FetchTeamMembers();
+
+    SetNewMemberData({
+        name: "",
+        role: "",
+        email: ""
+    });
+
+    SetNewMember(false);
+}
+    async function handleDeleteMember(memberId) {
+        const { error } = await supabase
+            .from("team_members")
+            .delete()
+            .eq("id", memberId);
+
+        if (error) {
+            
+            return;
+        }
+
+        await FetchTeamMembers();
     }
     const [MemberMenu, setMemberMenu]=useState(null);
     const [EditMode,SetEditMode]=useState(false);
     const [SelectedMember,SetSelectedMember]=useState(null);
 
-    function handleEditMember(e) {
+    async function handleEditMember(e) {
         e.preventDefault();
-    
-        setTeamDetails(prev=>prev.map(member=>member.id===SelectedMember?{...member,...NewMemberData}:member));
-    
+
+        const { error } = await supabase
+            .from("team_members")
+            .update({
+                name: NewMemberData.name,
+                role: NewMemberData.role,
+                email: NewMemberData.email
+            })
+            .eq("id", SelectedMember);
+
+        if (error) {
+            
+            return;
+        }
+
+        await FetchTeamMembers();
+
         SetNewMemberData({
-            name:"",
-            Role:"",
-            Gamil:""
+            name: "",
+            role: "",
+            email: ""
         });
+
         SetEditMode(false);
         SetSelectedMember(null);
         SetNewMember(false);
     }
 
-    useEffect(()=>{
-        const savedMembers=localStorage.getItem("teamMembers");
-        if (savedMembers){
-            setTeamDetails(JSON.parse(savedMembers));
-    }},[]);
+    async function FetchTeamMembers() {
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
 
+        if (userError || !user) {
+           
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from("team_members")
+            .select("*")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            
+            return;
+        }
+
+        setTeamDetails(data);
+    }
     useEffect(()=>{
-        localStorage.setItem("teamMembers",JSON.stringify(teamDetails));
-    },[teamDetails]);
+        FetchTeamMembers();
+    },[]);
     return(
         <>
             <div className="flex justify-between ">
@@ -99,20 +135,20 @@ function Team(){
             <div className="p-5 grid grid-cols-3 ml-[20%] gap-5 ">
                 {teamDetails.map((event,index)=>{
                     return(
-                        <div key={index} className="glass_effect p-5 flex flex-col gap-5 w-[90%] hover_animation relative">
+                        <div key={event.id} className="glass_effect p-5 flex flex-col gap-5 w-[90%] hover_animation relative">
                             <div className="flex justify-between">
-                                <div className="w-20 h-20 bg-text-accent rounded-full flex justify-center items-center hover_animation"><h2>{event.name.charAt(index)}</h2></div>
+                                <div className="w-20 h-20 bg-text-accent rounded-full flex justify-center items-center hover_animation"><h2>{event.name.charAt(0).toUpperCase()}</h2></div>
                                 <button className="glass_effect p-0.5 h-8 cursor-pointer" onClick={()=>setMemberMenu(MemberMenu === event.id ? null : event.id)}><MoreVertical/></button>
                                 {MemberMenu===event.id&&(
                                     <div className="bg-black p-2 rounded-sm absolute top-15 right-2 flex flex-col gap-2">
                                         <button className="border rounded-sm p-1 hover_animation cursor-pointer" onClick={()=>{ handleDeleteMember(event.id);setMemberMenu(null);}}><p>Delete Member</p></button>
-                                        <button className="border rounded-sm p-1 hover_animation cursor-pointer" onClick={()=>{SetSelectedMember(event.id);SetNewMemberData({name: event.name,Role: event.Role,Gamil: event.Gamil});SetEditMode(true);SetNewMember(true);setMemberMenu(null);}}><p>Edit Member</p></button>
+                                        <button className="border rounded-sm p-1 hover_animation cursor-pointer" onClick={()=>{SetSelectedMember(event.id);SetNewMemberData({name: event.name,role: event.role,email: event.email});SetEditMode(true);SetNewMember(true);setMemberMenu(null);}}><p>Edit Member</p></button>
                                     </div>
                                 )}
                             </div>
                             <h2>{event.name}</h2>
-                            <h5>{event.Role}</h5>
-                            <h5>{event.Gamil}</h5>
+                            <h5>{event.role}</h5>
+                            <h5>{event.email}</h5>
                         </div>
                     );
                 })}
@@ -130,8 +166,8 @@ function Team(){
                         </div>
                         <div className="w-full flex flex-col gap-5">
                             <input type="text" placeholder="Member Name" required className="glass_effect p-2 rounded-sm hover_animation" value={NewMemberData.name} onChange={(e)=>SetNewMemberData({...NewMemberData,name:e.target.value})}/>
-                            <input  required placeholder="Enter Role" type="text" className="glass_effect p-2 rounded-sm hover_animation" value={NewMemberData.Role} onChange={(e)=>SetNewMemberData({...NewMemberData,Role:e.target.value})}/>
-                            <input  required placeholder="Enter Gmail Id" type="email" className="glass_effect p-2 rounded-sm hover_animation" value={NewMemberData.Gamil} onChange={(e)=>SetNewMemberData({...NewMemberData,Gamil:e.target.value})}/>
+                            <input  required placeholder="Enter role" type="text" className="glass_effect p-2 rounded-sm hover_animation" value={NewMemberData.role} onChange={(e)=>SetNewMemberData({...NewMemberData,role:e.target.value})}/>
+                            <input  required placeholder="Enter Gmail Id" type="email" className="glass_effect p-2 rounded-sm hover_animation" value={NewMemberData.email} onChange={(e)=>SetNewMemberData({...NewMemberData,email:e.target.value})}/>
                             <button type="submit" required className="bg-text-accent rounded-sm px-5 h-10 hover_animation cursor-pointer">Add New Member</button>
                         </div>
                     </form>

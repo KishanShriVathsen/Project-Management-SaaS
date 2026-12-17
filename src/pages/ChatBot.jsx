@@ -10,7 +10,6 @@ function ChatBot(){
     });
     const suggestions=selectedProject==="All Projects"?["Show My Tasks", "Summarize Workspace", "New Idea"]:["Show Project Tasks", "Summarize Project", "Project Suggestions"];
     const [selectSuggestions,SetselectSuggestions]=useState("");
-    
 async function handleSend() {
     const currentMessage=selectSuggestions.trim();
     const currentProject=projects.find((project)=>project.name===selectedProject);
@@ -25,8 +24,6 @@ async function handleSend() {
         selectedProject==="All Projects"?allTasks:allTasks.filter(
                 (task)=>task.project===selectedProject
             );
-            console.log("Total Tasks:", allTasks.length);
-            console.log("Filtered Tasks:", taskContext);
         
         if (!currentMessage||loading) return;
         
@@ -40,9 +37,7 @@ async function handleSend() {
     SetselectSuggestions("");
     SetShow(false);
     setLoading(true);
-    console.log("Selected Project:", selectedProject);
-    console.log("Project Context:", projectContext);
-    console.log("Task Context:", taskContext);
+    
 
     try {
         // Send message to our Vercel backend
@@ -74,7 +69,7 @@ async function handleSend() {
 
     } 
     catch(error){
-        console.error("ChatError:",error);
+        
         setMessages(prev=>[...prev,{
             id:Date.now()+1,
             text:"Sorry, I couldn't generate a response. Please try again.",

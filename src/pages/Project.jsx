@@ -12,7 +12,7 @@ function Project(){
             const {data,error}=await supabase .from("projects") .select("*") .order("created_at", { ascending: false });
         
             if (error){
-                console.log("Error fetching projects:", error.message);
+               
                 return;
             }
         
@@ -38,7 +38,7 @@ function Project(){
             await supabase.auth.getUser();
 
         if (userError || !user) {
-            console.log("User not authenticated");
+            
             return;
         }
 
@@ -61,7 +61,7 @@ function Project(){
                 .single();
 
             if (error) {
-                console.log("Error updating project:", error.message);
+                
                 return;
             }
 
@@ -81,7 +81,7 @@ function Project(){
                 .single();
 
             if (error) {
-                console.log("Error creating project:", error.message);
+                
                 return;
             }
 
@@ -106,7 +106,7 @@ function Project(){
             await supabase.auth.getUser();
 
         if (userError || !user) {
-            console.log("User not authenticated");
+            
             return;
         }
 
@@ -118,7 +118,7 @@ function Project(){
             .eq("user_id", user.id);
 
         if (error) {
-            console.log("Error deleting project:", error.message);
+            
             return;
         }
 
@@ -163,6 +163,12 @@ function Project(){
                             <div className="flex w-[90%] items-center justify-center gap-5">
                                 <label>Due Date:</label>
                                 <input type="date" placeholder="Enter Due Date" required className="w-[50%]  glass_effect p-2 rounded-sm  hover_animation" value={NewProject.due_date} onChange={(e)=>SetNewProject({...NewProject,due_date:e.target.value})}/>
+                                {EditMode && (
+                                                <div className="flex flex-col w-[90%] gap-2">
+                                                    <label>Project Completion: {NewProject.progress}%</label>
+                                                    <input type="range" min="0" max="100" value={NewProject.progress} onChange={(e)=>SetNewProject({...NewProject,progress: Number(e.target.value)})}className="w-full accent-indigo-500"/>
+                                                </div>
+                                )}
                             </div>
                             <button type="submit" className="bg-text-accent rounded-sm px-5 h-10"> {EditMode ? "Save Changes" : "Create Project"} </button>
                         </div>

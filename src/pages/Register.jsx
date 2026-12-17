@@ -29,8 +29,7 @@ function Register(){
                     }
                 }
             });
-            console.log("Supabase response:", data);
-            console.log("Supabase error:", error);
+        
             if(error){
                 throw error;
             }

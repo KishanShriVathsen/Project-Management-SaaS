@@ -1,42 +1,107 @@
 import Side_bar from "../components/Side_bar";
-import { File,ChartNoAxesCombined,ArrowLeft } from "lucide-react";
-import {PieChart,Pie,Cell,Tooltip,ResponsiveContainer,Legend,BarChart,Bar,XAxis,YAxis,CartesianGrid,LabelList} from "recharts";
+import { File,ChartNoAxesCombined,ArrowLeft,FolderKanban,ListChecks,Clock } from "lucide-react";
+import {PieChart,Pie,Tooltip,ResponsiveContainer,Legend,BarChart,Bar,XAxis,YAxis,CartesianGrid,LabelList} from "recharts";
 import { Label } from "recharts";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { supabase } from "../supabaseClient";
 function Reports(){
-    const details=[
-        {
-            name:"Total Project",
-            Number:8,
-            per:12
-        },
-        {
-            name:"Complete Tasks",
-            Number:3,
-            per:0
-        },
-        {
-            name:"Team Productivity",
-            per:67
-        },
-        {
-            name:"Pending Tasks",
-            Number:5,
-            per:12
+    const [projects, setProjects] = useState([]);
+    const [tasks, setTasks] = useState([]);
+    const [loading, setLoading] = useState(true);
+    
+    async function FetchReportData() {
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+    
+        if (userError || !user) {
+           
+            setLoading(false);
+            return;
         }
-    ];
+    
+        const { data: projectData, error: projectError } = await supabase
+            .from("projects")
+            .select("id, progress")
+            .eq("user_id", user.id);
+           
+    
+        const { data: taskData, error: taskError } = await supabase
+            .from("tasks")
+            .select("id, status, difficulty")
+            .eq("user_id", user.id);
+    
+        if (projectError || taskError) {
+           
+            setLoading(false);
+            return;
+        }
+    
+        setProjects(projectData);
+        setTasks(taskData);
+        setLoading(false);
+    }
+
+useEffect(() => {
+    FetchReportData();
+}, []);
+    const totalProjects = projects.length;
+
+    const completedTasks = tasks.filter(task => task.status === "done").length;
+
+    const pendingTasks = tasks.filter(task => task.status === "todo" || task.status === "progress").length;
+
+    const totalTasks = tasks.length;
+
+    const teamProductivity = totalTasks === 0? 0: Math.round((completedTasks / totalTasks) * 100);
+    const details = [
+    {
+        name:"Total Project",
+        Number:loading ? "..." : totalProjects,
+        icons:FolderKanban
+    },
+    {
+        name:"Complete Tasks",
+        Number:loading ? "..." : completedTasks,
+        icons:ListChecks
+    },
+    {
+        name:"Task Completion Rate",
+        Number:loading ? "..." : `${teamProductivity}%`,
+        icons:ChartNoAxesCombined
+    },
+    {
+        name:"Pending Tasks",
+        Number:loading ? "..." : pendingTasks,
+        icons:Clock
+    }
+];
+
+    const completedProjects = projects.filter(project => project.progress === 100).length;
+    const inProgressProjects = projects.filter(project=>project.progress>0&&project.progress<100).length;
+
+    const planningProjects = projects.filter(project => project.progress === 0).length;
 
     const projectData = [
-        { name: "Completed", value: 3, fill: "#22C55E" },
-        { name: "In Progress", value: 2, fill: "#3B82F6" },
-        { name: "Planning", value: 2, fill: "#F59E0B" },
-        { name: "On Hold", value: 1, fill: "#6B7280" }
-    ];
+        { name: "Completed", value: completedProjects, fill: "#22C55E" },
+        { name: "In Progress", value: inProgressProjects, fill: "#3B82F6" },
+        { name: "Planning", value: planningProjects, fill: "#F59E0B" }
+    ].filter(project => project.value > 0);
     const priorityData = [
-        { priority: "High", tasks: 12 },
-        { priority: "Medium", tasks: 18 },
-        { priority: "Low", tasks: 8 }
+        {
+            priority: "Easy",
+            tasks: tasks.filter(task => task.difficulty === "Easy").length
+        },
+        {
+            priority: "Medium",
+            tasks: tasks.filter(task => task.difficulty === "Medium").length
+        },
+        {
+            priority: "Hard",
+            tasks: tasks.filter(task => task.difficulty === "Hard").length
+        }
     ];
+   
 
     return(
         <>
@@ -46,96 +111,84 @@ function Reports(){
                     <p className="text-text-disabled">Back To DashBoard</p>
                 </Link>
             <div className="ml-[20%] flex flex-col gap-5 p-5">
-                <div className="flex justify-between items-center">
-                    <h1>Reports & Analytics</h1>
-                    <div className="glass_effect p-2"><h3>Last 30 Days</h3></div>
-                </div>
-                <div className="grid grid-cols-4 gap-5">
-                    {details.map((event,index)=>{
-                        return(
-                            <div key={index} className="glass_effect p-2 flex flex-col gap-3 justify-between">
-                                <File size={25}/>
-                                <h3>{event.name}</h3>
-                                <h2>{event.Number}</h2>
-                                <div className="flex gap-2 items-center">
-                                    <ChartNoAxesCombined size={20}/>
-                                    <p className={event.per>0?"text-green-300":"text-red-300"}>{event.per}%</p>
-                                </div>
+            <h1>Reports & Analytics</h1>
+                
+            <div className="grid grid-cols-4 gap-5">
+                {details.map((event,index)=>{
+                    return(
+                        <div key={index} className="glass_effect p-2 flex flex-col gap-3 justify-between">
+                            <event.icons size={25} className="text-indigo-400" />
+                            <h3>{event.name}</h3>
+                            <h2>{event.Number}</h2>
+                            <div className="flex gap-2 items-center">
+                                <ChartNoAxesCombined size={20}/>
+                                <p className="text-text-secondary">Live Data</p>
                             </div>
-                        );
-                    })}
-                </div>
-    
-                    
-                        <div className="grid grid-cols-[2fr_1fr] gap-5">
-                            <div>
-                                <div className="glass_effect p-5 rounded-sm">
-    
-                                    <h2 className="text-lg font-semibold text-gray-100 mb-5">Tasks By Priority</h2>
-    
-                                    <div className="w-full h-75">
-    
-                                        <ResponsiveContainer width="100%" height="100%">
-    
-                                            <BarChart data={priorityData} margin={{ top: 20, right: 15, left: 0, bottom: 5 }} >
-                                            
-                                                <CartesianGrid strokeDasharray="3 3" stroke="#374151" vertical={false} />
-    
-                                                <XAxis dataKey="priority" stroke="#9CA3AF" />
-    
-                                                <YAxis stroke="#9CA3AF" allowDecimals={false} />
-    
-                                                <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }}/>
-    
-                                                <Bar dataKey="tasks" fill="#3B82F6" radius={[6, 6, 0, 0]} barSize={45} >
-                                                    <LabelList dataKey="tasks" position="top" fill="#F9FAFB" fontSize={12} />
-                                                </Bar>
-                                            </BarChart>
-                                        </ResponsiveContainer>
+                        </div>
+                    );
+                })}
+            </div>
+                <div className="grid grid-cols-[2fr_1fr] gap-5">
+                    <div>
+                        <div className="glass_effect p-5 rounded-sm">
+                            <h2 className="text-lg font-semibold text-gray-100 mb-5">Tasks By Difficulty</h2>
+                            <div className="w-full h-75">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart data={priorityData} margin={{ top: 20, right: 15, left: 0, bottom: 5 }} >
+                                    
+                                        <CartesianGrid strokeDasharray="3 3" stroke="#374151" vertical={false} />
+                                        <XAxis dataKey="priority" stroke="#9CA3AF" />
+                                        <YAxis stroke="#9CA3AF" allowDecimals={false} />
+                                        <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }}/>
+                                        <Bar dataKey="tasks" fill="#3B82F6" radius={[6, 6, 0, 0]} barSize={45} >
+                                            <LabelList dataKey="tasks" position="top" fill="#F9FAFB" fontSize={12} />
+                                        </Bar>
+                                    </BarChart>
+                                </ResponsiveContainer>
                                                 
-                                    </div>
-    
-                                </div>
-    
                             </div>
-                            <div className="glass_effect p-2">
-                                <h2 className="text-lg font-semibold mb-5">
-                                    Project Overview
-                                </h2>
-                                    <div className="w-full h-75">
     
-                                        <ResponsiveContainer width="100%" height="100%">
+                        </div>
     
-                                            <PieChart>
-    
-                                                <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={65} outerRadius={105} label={({ cx, cy, midAngle, percent }) => {
-                                                        const RADIAN = Math.PI / 180;
-                                                        const radius = (65 + 105) / 2;
-                                                        const x = cx + radius * Math.cos(-midAngle * RADIAN);
-                                                        const y = cy + radius * Math.sin(-midAngle * RADIAN);
-                                                        return (
-                                                            <text x={x} y={y} fill="#FFFFFF" textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight="600" > {(percent * 100).toFixed(0)}%</text>
-                                                        );
-                                                    }}
-                                                    labelLine={false}>
-                                                    <Label content={({ viewBox }) => { const { cx, cy } = viewBox;
-                                                        return ( 
-                                                            <g> 
-                                                                <text  x={cx}  y={cy - 5}  textAnchor="middle"  fill="#F9FAFB"  fontSize="24"  fontWeight="bold" > 8 </text> 
-                                                                <text x={cx} y={cy + 17} textAnchor="middle" fill="#9CA3AF" fontSize="11" > Total Projects </text> 
-                                                            </g>
-                                                        );
-                                                    }}/>
-                                                </Pie>
-    
-                                                <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }} />
-    
-                                                <Legend position="bottom" iconType="circle" wrapperStyle={{ color: "#D1D5DB", fontSize: "13px" }} />
-    
-                                            </PieChart>
-                                        </ResponsiveContainer>
-                                    </div>
-                                </div>
+                    </div>
+                    <div className="glass_effect p-2">
+                        <h2 className="text-lg font-semibold mb-5">
+                            Project Overview
+                        </h2>
+                            <div className="w-full h-75">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <PieChart>
+                                        {loading ? (<p>Loading projects...</p>) : totalProjects === 0 ? (
+                                        <p className="text-center text-text-secondary mt-20">
+                                            No projects available. Create your first project!
+                                        </p>
+                                    ) : (
+                                        <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={65} outerRadius={105} label={({ cx, cy, midAngle, percent }) => {
+                                                const RADIAN = Math.PI / 180;
+                                                const radius = (65 + 105) / 2;
+                                                const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                                                const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                                                return (
+                                                    <text x={x} y={y} fill="#FFFFFF" textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight="600" > {(percent * 100).toFixed(0)}%</text>
+                                                );
+                                            }}
+                                            labelLine={false}>
+                                            <Label content={({ viewBox }) => { const { cx, cy } = viewBox;
+                                                return ( 
+                                                    <g> 
+                                                        <text  x={cx}  y={cy - 5}  textAnchor="middle"  fill="#F9FAFB"  fontSize="24"  fontWeight="bold" > {totalProjects} </text> 
+                                                        <text x={cx} y={cy + 17} textAnchor="middle" fill="#9CA3AF" fontSize="11" > Total Projects </text> 
+                                                    </g>
+                                                );
+                                            }}/>
+                                        </Pie>
+                                        )}
+                                        <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }} />
+                                        <Legend position="bottom" iconType="circle" wrapperStyle={{ color: "#D1D5DB", fontSize: "13px" }} />
+                                    </PieChart>
+                                </ResponsiveContainer>
+                            </div>
+                            </div>
                         </div>
                     
             </div>
