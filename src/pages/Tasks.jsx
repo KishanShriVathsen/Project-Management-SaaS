@@ -185,16 +185,17 @@ function Tasks(){
     return(
         <>
         <Side_bar/>
-        <div className="ml-[20%] flex flex-col gap-5 px-5 mt-5">
-                <h1>Tasks Board</h1>
-        <div className="grid grid-cols-3 gap-5 ">
+        <div className="ml-[20%] flex flex-col gap-5 px-5 mt-5 max-sm:ml-[34%]">
+                
+            <div className="text-center"><h1>Tasks Board</h1></div>
+        <div className="grid grid-cols-3 gap-5 max-sm:grid-cols-1 max-sm:gap-15">
                 <div className="glass_effect p-5 flex flex-col gap-5">
                     <h1>To Do</h1>
                     {tasks.filter(task=>task.status==="todo").map((event,index)=>{
                         return(
-                            <div  key={event.id} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5">
+                            <div  key={event.id} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5 max-sm:p-2">
                                 <div className="  flex  justify-between">
-                                    <h3>{event.title}</h3>
+                                    <h2>{event.title}</h2>
                                     <div className="glass_effect cursor-pointer flex justify-center items-center p-0.5">
                                         <button onClick={()=>setTask_Menu(Task_Menu===event.id?null:event.id)}><MoreVertical size={25}/></button>
                                     </div>
@@ -206,9 +207,9 @@ function Tasks(){
                                                 <button className="border p-0.5 rounded-sm hover_animation" onClick={()=>{SetSelectedDeleteTask(event.id);SetDeleteConfirm(true);setTask_Menu(null);}}>Delete Task</button>
                                             </div>
                                 )}
-                                <div className="flex justify-between">
-                                    <h5 className={event.difficulty==="Hard"?"bg-red-400 glass_effect w-20 text-center text-black":event.difficulty=="Medium"?"bg-yellow-400 glass_effect w-20 text-center text-black":"bg-green-400 glass_effect w-20 text-center text-black"}>{event.difficulty}</h5>
-                                    <h5 className="text-text-secondary">{event.due_date}</h5>
+                                <div className="flex justify-between items-center">
+                                    <h5 className={event.difficulty==="Hard"?"bg-red-400 glass_effect w-20 text-center text-black max-sm:w-15":event.difficulty=="Medium"?"bg-yellow-400 glass_effect w-20 text-center text-black max-sm:w-15":"bg-green-400 glass_effect w-20 text-center text-black max-sm:w-15"}>{event.difficulty}</h5>
+                                    <h5 className="text-text-secondary max-sm:text-xs">{event.due_date}</h5>
                                 </div>
                             </div>
                         );
@@ -221,7 +222,7 @@ function Tasks(){
                     <h1>Progress</h1>
                     {tasks.filter(task=>task.status==="progress").map((event,index)=>{
                         return(
-                            <div   key={event.id} className="bg-black relative rounded-2xl p-5 flex flex-col gap-5">
+                            <div   key={event.id} className="bg-black relative rounded-2xl p-5 flex flex-col gap-5 max-sm:p-2">
                                 <div className="flex  justify-between">
                                     <h3>{event.title}</h3>
                                     <div className="glass_effect cursor-pointer flex justify-center items-center p-0.5">
@@ -236,8 +237,8 @@ function Tasks(){
                                             </div>
                                 )}
                                 <div className="flex justify-between">
-                                    <h5 className={event.difficulty==="Hard" ? "bg-red-400 glass_effect w-20 text-center text-black" : event.difficulty=="Medium"?"bg-yellow-400 glass_effect w-20 text-center text-black":"bg-green-400 glass_effect w-20 text-center text-black"}>{event.difficulty}</h5>
-                                    <h5 className="text-text-secondary">{event.due_date}</h5>
+                                    <h5 className={event.difficulty==="Hard"?"bg-red-400 glass_effect w-20 text-center text-black max-sm:w-15":event.difficulty=="Medium"?"bg-yellow-400 glass_effect w-20 text-center text-black max-sm:w-15":"bg-green-400 glass_effect w-20 text-center text-black max-sm:w-15"}>{event.difficulty}</h5>
+                                    <h5 className="text-text-secondary max-sm:text-xs">{event.due_date}</h5>
                                 </div>
                                 
                             </div>
@@ -252,7 +253,7 @@ function Tasks(){
                     <h1>Done</h1>
                     {tasks.filter(task=>task.status==="done").map((event,index)=>{
                         return(
-                            <div  key={event.id} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5">
+                            <div  key={event.id} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5 max-sm:p-2">
                                 <div className="flex  justify-between">
                                     <h3>{event.title}</h3>
                                     <div className="glass_effect cursor-pointer flex justify-center items-center p-0.5">
@@ -267,8 +268,8 @@ function Tasks(){
                                             </div>
                                 )}
                                 <div className="flex justify-between">
-                                    <h5 className={event.difficulty === "Hard" ? "bg-red-400 glass_effect w-20 text-center text-black" : event.difficulty == "Medium"?"bg-yellow-400 glass_effect w-20 text-center text-black":"bg-green-400 glass_effect w-20 text-center text-black"}>{event.difficulty}</h5>
-                                    <h5 className="text-text-secondary">{event.due_date}</h5>
+                                    <h5 className={event.difficulty==="Hard"?"bg-red-400 glass_effect w-20 text-center text-black max-sm:w-15":event.difficulty=="Medium"?"bg-yellow-400 glass_effect w-20 text-center text-black max-sm:w-15":"bg-green-400 glass_effect w-20 text-center text-black max-sm:w-15"}>{event.difficulty}</h5>
+                                    <h5 className="text-text-secondary max-sm:text-xs">{event.due_date}</h5>
                                 </div>
                             </div>
                         );
@@ -280,7 +281,7 @@ function Tasks(){
             </div>
             {NewTask&&(
                 <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50"> 
-                    <form className="glass_effect p-5 rounded-sm w-[50%] flex flex-col gap-5"  onSubmit={handleSubmit}>
+                    <form className="glass_effect p-5 rounded-sm w-[50%] flex flex-col gap-5 max-sm:w-[90%]"  onSubmit={handleSubmit}>
                         <div className="flex justify-between items-center">
                             <h2>{EditMode ? "Edit Task" : "Create New Task"}</h2>
                             <button className="bg-text-danger rounded-sm px-5 h-10 cursor-pointer hover_animation" type="button" onClick={()=>{SetNewTask(false);SetEditMode(false);SetSelectedTask(null);}}><h2>X</h2></button>
@@ -295,7 +296,7 @@ function Tasks(){
                             <select className="glass_effect p-2 rounded-sm" value={NewTaskData.project} onChange={(e)=>SetNewTaskData({ ...NewTaskData, project: e.target.value })} >
                                 <option value="" className="bg-bg-main">No Project</option>
                                 {projects.map((project) => (
-                                    <option key={project.id} value={project.id}>
+                                    <option key={project.id} value={project.id} className="bg-bg-main">
                                         {project.name}
                                     </option>
                                 ))}

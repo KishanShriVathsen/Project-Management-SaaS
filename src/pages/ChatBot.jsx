@@ -88,31 +88,32 @@ async function handleSend() {
     return(
         <>
         <Side_bar/>
-        <div>
-            <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative">
-                <div>
-                    <div className="flex gap-5">
+        <div className="min-h-0">
+            <div className="flex gap-5 w-full mt-5  justify-center">
                         <h1>Ai Assistant</h1>
                         <select value={selectedProject} onChange={(e)=>setSelectedProject(e.target.value)}>
-                            <option value="All Projects">All Projects</option>
+                            <option value="All Projects" className="bg-bg-card">All Projects</option>
                             {projects.map((project,index)=>(
-                                <option key={index} value={project.name}>
+                                <option key={index} value={project.name} className="bg-bg-card">
                                     {project.name}
                                 </option>
                             ))}
                         </select>
                     </div>
+            <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative max-sm:ml-[34%]">
+                <div>
+                    
                     {show &&(
                         <>
-                            <div className="glass_effect flex items-center mt-20">
+                            <div className="glass_effect flex items-center mt-20 max-sm:flex-col max-sm:mt-0">
                                 <img src={bot} alt="bot" className="w-50" />
                                 <button>
-                                    <h2>{selectedProject==="All Projects"?"Hi! Im your AI Assistant.I can help you manage projects, track tasks, and improve your productivity. What would you like to know":`I'm ready to help you with ${selectedProject}`}</h2>
+                                    <h2 className="max-sm:text-sm">{selectedProject==="All Projects"?"Hi! Im your AI Assistant.I can help you manage projects, track tasks, and improve your productivity. What would you like to know":`I'm ready to help you with ${selectedProject}`}</h2>
                                 </button>
                             </div>
-                            <div className="flex  justify-around mt-5">
+                            <div className="flex  justify-around mt-5 max-sm:flex-col max-sm:gap-5 max-sm:text-center">
                                 {suggestions.map((text,index)=>(
-                                    <div key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer"><h2>{text}</h2></div>
+                                    <div key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer max-sm:p-1"><h2 className="max-sm:text-xs">{text}</h2></div>
                                 ))}
                             </div>
                         </>  
@@ -135,7 +136,7 @@ async function handleSend() {
                     )}
                 </div>
 
-                <div className="mt-auto flex justify-center pb-5 gap-6">
+                <div className="mt-auto flex justify-center pb-5 gap-6 max-sm:gap-0">
                     <input className=" w-[90%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Ask anything about your workspace..." value={selectSuggestions} onChange={(e) => SetselectSuggestions(e.target.value)}/>
                     <button onClick={handleSend} disabled={loading||!selectSuggestions.trim()} className="hover_animation cursor-pointer active:scale-80 disabled:opacity-50"><SendHorizonal size={35}/></button>
                 </div>

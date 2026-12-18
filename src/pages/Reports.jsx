@@ -101,7 +101,18 @@ useEffect(() => {
             tasks: tasks.filter(task => task.difficulty === "Hard").length
         }
     ];
-   
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
+
+    useEffect(()=>{
+        const handleResize=()=>{
+            setIsMobile(window.innerWidth < 640);
+        };
+
+        window.addEventListener("resize",handleResize);
+
+        return()=>window.removeEventListener("resize",handleResize);
+    }, []);
+    
 
     return(
         <>
@@ -110,10 +121,10 @@ useEffect(() => {
                     <ArrowLeft size={25}/>
                     <p className="text-text-disabled">Back To DashBoard</p>
                 </Link>
-            <div className="ml-[20%] flex flex-col gap-5 p-5">
+            <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-[34%]">
             <h1>Reports & Analytics</h1>
                 
-            <div className="grid grid-cols-4 gap-5">
+            <div className="grid grid-cols-4 gap-5 max-sm:flex max-sm:flex-col">
                 {details.map((event,index)=>{
                     return(
                         <div key={index} className="glass_effect p-2 flex flex-col gap-3 justify-between">
@@ -128,13 +139,13 @@ useEffect(() => {
                     );
                 })}
             </div>
-                <div className="grid grid-cols-[2fr_1fr] gap-5">
+                <div className="grid grid-cols-[2fr_1fr] gap-5 max-sm:flex max-sm:flex-col">
                     <div>
                         <div className="glass_effect p-5 rounded-sm">
                             <h2 className="text-lg font-semibold text-gray-100 mb-5">Tasks By Difficulty</h2>
-                            <div className="w-full h-75">
+                            <div className="w-full h-75 flex justify-start">
                                 <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart data={priorityData} margin={{ top: 20, right: 15, left: 0, bottom: 5 }} >
+                                    <BarChart data={priorityData} margin={{ top: 20, right: 0, left: 0, bottom: 5 }}>
                                     
                                         <CartesianGrid strokeDasharray="3 3" stroke="#374151" vertical={false} />
                                         <XAxis dataKey="priority" stroke="#9CA3AF" />
@@ -163,7 +174,7 @@ useEffect(() => {
                                             No projects available. Create your first project!
                                         </p>
                                     ) : (
-                                        <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={65} outerRadius={105} label={({ cx, cy, midAngle, percent }) => {
+                                        <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={isMobile ?45:65} outerRadius={isMobile ?75:105} label={({ cx, cy, midAngle, percent }) => {
                                                 const RADIAN = Math.PI / 180;
                                                 const radius = (65 + 105) / 2;
                                                 const x = cx + radius * Math.cos(-midAngle * RADIAN);

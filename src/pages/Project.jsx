@@ -131,38 +131,38 @@ function Project(){
     }
     return(
         <>
-        <div className="flex justify-center items-center mt-2  h-[10vh] ">
-            <div className="flex-3 flex justify-end">
-                <input className="w-[70%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Search Anything"/>
-            </div>
-            <div className="flex-1 flex justify-around h-full items-center">
-                <Search size={30} className="hover_animation"/>
-                <Bell size={30} className="hover_animation"/>
-                <div className="w-15 h-15 bg-text-accent rounded-full flex justify-center items-center hover_animation"><h1>y</h1></div>
-            </div>
+        <div className="flex justify-center items-center mt-2  h-[10vh]">
+                <div className="flex-3 flex justify-end max-sm:justify-start max-sm:p-2">
+                    <input className="w-[70%] glass_effect p-2 rounded-sm  hover_animation max-sm:w-full " placeholder="Search Anything"/>
+                </div>
+                <div className="flex-1 flex justify-around h-full items-center max-sm:flex-2">
+                    <Search size={30} className="hover_animation"/>
+                    <Bell size={30} className="hover_animation"/>
+                    <div className="w-15 h-15 bg-text-accent rounded-full flex justify-center items-center hover_animation"><h1>y</h1></div>
+                </div>
         </div>
-        <div className="ml-[20%] flex flex-col gap-5 px-5">
+        <div className="ml-[20%] flex flex-col gap-5 px-5 max-sm:ml-[34%]">
             <div className="flex justify-between items-center">
                 <div>
                     <h1>Project</h1>
                     <p>Manage All Your Project In One Place</p>
                 </div>
-                <button onClick={() => { SetEditMode(false);  SetNewProject({ name: "", progress: 0, description: "", due_date: "" });SetForm(true); }} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer">+New Project </button>
+                <button onClick={() => { SetEditMode(false);  SetNewProject({ name: "", progress: 0, description: "", due_date: "" });SetForm(true); }} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer flex i max-sm:p-1"><div className="flex"><p>+New</p><p>Project</p></div> </button>
             </div>
             {Form&&(
-                <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50 ">
+                <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50">
 
-                    <form className="glass_effect p-5 rounded-sm flex flex-col gap-4 w-[50%]" onSubmit={handelSubmit}>
+                    <form className="glass_effect p-5 rounded-sm flex flex-col gap-4 w-[50%] max-sm:w-[90%]" onSubmit={handelSubmit}>
                         <div className="flex justify-between">
                              <h2>{EditMode?"Edit Project":"Create New Project"}</h2>
                              <button className="bg-text-danger rounded-sm px-5 h-10 cursor-pointer hover_animation" type="button" onClick={()=>SetForm(false)}><h2>X</h2></button>
                         </div>
                         <div className="flex flex-col justify-center items-center gap-5">
-                            <input type="text" placeholder="Enter Your New Project" required className="w-[90%]  glass_effect p-2 rounded-sm  hover_animation" value={NewProject.name} onChange={(e)=>SetNewProject({...NewProject,name:e.target.value})}/>
-                            <input type="text" placeholder="Enter description About This Project" required className="w-[90%]  glass_effect p-2 rounded-sm  hover_animation" value={NewProject.description} onChange={(e)=>SetNewProject({...NewProject,description:e.target.value})}/>
+                            <input type="text" placeholder="Enter Your New Project" required className="w-[90%]  glass_effect p-2 rounded-sm  hover_animation max-sm:w-full" value={NewProject.name} onChange={(e)=>SetNewProject({...NewProject,name:e.target.value})}/>
+                            <input type="text" placeholder="Enter description About Project" required className="w-[90%]  glass_effect p-2 rounded-sm  hover_animation max-sm:w-full" value={NewProject.description} onChange={(e)=>SetNewProject({...NewProject,description:e.target.value})}/>
                             <div className="flex w-[90%] items-center justify-center gap-5">
                                 <label>Due Date:</label>
-                                <input type="date" placeholder="Enter Due Date" required className="w-[50%]  glass_effect p-2 rounded-sm  hover_animation" value={NewProject.due_date} onChange={(e)=>SetNewProject({...NewProject,due_date:e.target.value})}/>
+                                <input type="date" placeholder="Enter Due Date" required className="w-[50%]  glass_effect p-2 rounded-sm  hover_animation max-sm:w-full" value={NewProject.due_date} onChange={(e)=>SetNewProject({...NewProject,due_date:e.target.value})}/>
                                 {EditMode && (
                                                 <div className="flex flex-col w-[90%] gap-2">
                                                     <label>Project Completion: {NewProject.progress}%</label>
@@ -175,14 +175,14 @@ function Project(){
                     </form>
                 </div>
             )}
-            <div className="flex gap-5">
-                <div className="glass_effect p-2 rounded-sm"><h4>All({projects.length})</h4></div>
-                <div className="glass_effect p-2 rounded-sm"><h4>Active({projects.filter((e)=>e.progress>0&&e.progress<100).length})</h4></div>
-                <div className="glass_effect p-2 rounded-sm"><h4>Completed({projects.filter((e)=>e.progress===100).length})</h4></div>
+            <div className="flex gap-5 max-sm:gap-1">
+                <div className="glass_effect p-2 rounded-sm"><h4 className="max-sm:text-xs">All({projects.length})</h4></div>
+                <div className="glass_effect p-2 rounded-sm"><h4 className="max-sm:text-xs">Active({projects.filter((e)=>e.progress>0&&e.progress<100).length})</h4></div>
+                <div className="glass_effect p-2 rounded-sm"><h4 className="max-sm:text-xs">Completed({projects.filter((e)=>e.progress===100).length})</h4></div>
             </div>
 
             
-            <div className="grid grid-cols-3 gap-5">
+            <div className="grid grid-cols-3 gap-5 max-sm:grid-cols-1">
                 {DeleteIndex!==null&&(
                     <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50">
                         <div className="glass_effect p-6 rounded-lg flex flex-col gap-5 w-87.5">
@@ -201,7 +201,7 @@ function Project(){
                     <div key={event.id} className="glass_effect p-4 flex flex-col gap-5">
                         <div className="flex justify-between">
                             <File size={25}/>
-                            <div className="border" onClick={()=>SetThree_Dots(three_Dots===index?null:index)}>
+                            <div onClick={()=>SetThree_Dots(three_Dots===index?null:index)}>
                                 <MoreVertical size={25}/>
                             </div>
                             {three_Dots===index&&(

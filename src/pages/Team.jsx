@@ -122,7 +122,7 @@ function Team(){
     },[]);
     return(
         <>
-            <div className="flex justify-between ">
+            <div className="flex justify-between max-sm:mt-3 max-sm:p-2">
                 <Link to="/dashboard" className="flex items-center gap-2 mb-2 ">
                     <ArrowLeft size={25}/>
                     <p className="text-text-disabled">Back To DashBoard</p>
@@ -132,7 +132,7 @@ function Team(){
                 </div>
             </div>
     
-            <div className="p-5 grid grid-cols-3 ml-[20%] gap-5 ">
+            <div className="p-5 grid grid-cols-3 ml-[20%] gap-5  max-sm:flex max-sm:flex-col max-sm:items-center max-sm:ml-[34%] max-sm:p-2">
                 {teamDetails.map((event,index)=>{
                     return(
                         <div key={event.id} className="glass_effect p-5 flex flex-col gap-5 w-[90%] hover_animation relative">
@@ -159,7 +159,7 @@ function Team(){
 
             {newMember&&(
                 <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50"> 
-                    <form className="glass_effect p-5 rounded-sm w-[50%] flex flex-col gap-5" onSubmit={EditMode?handleEditMember:handleAddMember}>
+                    <form className="glass_effect p-5 rounded-sm w-[50%] flex flex-col gap-5 max-sm:w-[90%]" onSubmit={EditMode?handleEditMember:handleAddMember}>
                         <div className="flex justify-between items-center">
                             <h2>{EditMode ? "Edit Member" : "Add New Member"}</h2>
                             <button className="bg-text-danger rounded-sm px-5 h-10 cursor-pointer hover_animation" type="button" onClick={()=>SetNewMember(false)}><h2>X</h2></button>

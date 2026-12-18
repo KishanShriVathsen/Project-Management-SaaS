@@ -238,22 +238,22 @@ function Dashboard(){
         },[navigate]);
         return(
             <>
-            <div className="flex justify-center items-center mt-2  h-[10vh] ">
-                <div className="flex-3 flex justify-end">
-                    <input className="w-[70%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Search Anything"/>
+            <div className="flex justify-center items-center mt-2  h-[10vh]">
+                <div className="flex-3 flex justify-end max-sm:justify-start max-sm:p-2">
+                    <input className="w-[70%] glass_effect p-2 rounded-sm  hover_animation max-sm:w-full " placeholder="Search Anything"/>
                 </div>
-                <div className="flex-1 flex justify-around h-full items-center">
+                <div className="flex-1 flex justify-around h-full items-center max-sm:flex-2">
                     <Search size={30} className="hover_animation"/>
                     <Bell size={30} className="hover_animation"/>
                     <div className="w-15 h-15 bg-text-accent rounded-full flex justify-center items-center hover_animation"><h1>y</h1></div>
                 </div>
             </div>
-            <div className="ml-[20%] flex flex-col gap-5 px-5">
+            <div className="ml-[20%] flex flex-col gap-5 px-5 max-sm:ml-[34%]">
                 <div>
                        <h1>{greeting}</h1>
                         <p className="text-text-secondary">Here's What's Happeening With  Your Project Today</p>
                 </div>
-                <div className="grid grid-cols-[2fr_2fr_2fr_2fr] gap-[2%]">
+                <div className="grid grid-cols-[2fr_2fr_2fr_2fr] gap-[2%] max-sm:grid-cols-1 ">
                     <div className="glass_effect flex flex-col p-2">
                        <FolderKanban size={35} className="text-text-danger"/>
                        <h4 className="text-text-secondary">Total Project</h4>
@@ -290,8 +290,8 @@ function Dashboard(){
 
             </div>
 
-            <div className="grid grid-cols-[2fr_1fr] ml-[20%] mt-[1%] px-5 gap-2">
-                <div className="glass_effect p-2">
+            <div className="grid grid-cols-[2fr_1fr] ml-[20%] mt-[1%] px-5 gap-2 max-sm:grid-cols-1 max-sm:mt-10 max-sm:ml-[32%]">
+                <div className="glass_effect p-2 max-sm:p-0">
                     <div className="flex justify-between items-center">
                         <h1>OverView</h1>
                         <h3>This Week</h3>
