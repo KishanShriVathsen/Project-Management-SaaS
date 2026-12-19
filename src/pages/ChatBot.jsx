@@ -2,6 +2,7 @@ import Side_bar from "../components/Side_bar";
 import bot from "../assets/bot.png";
 import { useState } from "react";
 import { SendHorizonal } from "lucide-react";
+import Footer from "../components/footer";
 function ChatBot(){
     const[selectedProject,setSelectedProject]=useState("All Projects");
     const [projects, setProjects] = useState(() => {
@@ -86,63 +87,67 @@ async function handleSend() {
     const [loading, setLoading] = useState(false);
     const[show,SetShow]=useState(true);
     return(
-        <>
-        <Side_bar/>
-        <div className="min-h-0">
-            <div className="flex gap-5 w-full mt-5  justify-center">
-                        <h1>Ai Assistant</h1>
-                        <select value={selectedProject} onChange={(e)=>setSelectedProject(e.target.value)}>
-                            <option value="All Projects" className="bg-bg-card">All Projects</option>
-                            {projects.map((project,index)=>(
-                                <option key={index} value={project.name} className="bg-bg-card">
-                                    {project.name}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-            <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative max-sm:ml-[34%]">
-                <div>
-                    
-                    {show &&(
-                        <>
-                            <div className="glass_effect flex items-center mt-20 max-sm:flex-col max-sm:mt-0">
-                                <img src={bot} alt="bot" className="w-50" />
-                                <button>
-                                    <h2 className="max-sm:text-sm">{selectedProject==="All Projects"?"Hi! Im your AI Assistant.I can help you manage projects, track tasks, and improve your productivity. What would you like to know":`I'm ready to help you with ${selectedProject}`}</h2>
-                                </button>
+        <div className="min-h-screen flex flex-col">
+            <div className="flex-1">
+        
+                <div className="min-h-0">
+                    <div className="flex gap-5 w-full mt-5  justify-center">
+                                <h1>Ai Assistant</h1>
+                                <select value={selectedProject} onChange={(e)=>setSelectedProject(e.target.value)}>
+                                    <option value="All Projects" className="bg-bg-card">All Projects</option>
+                                    {projects.map((project,index)=>(
+                                        <option key={index} value={project.name} className="bg-bg-card">
+                                            {project.name}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
-                            <div className="flex  justify-around mt-5 max-sm:flex-col max-sm:gap-5 max-sm:text-center">
-                                {suggestions.map((text,index)=>(
-                                    <div key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer max-sm:p-1"><h2 className="max-sm:text-xs">{text}</h2></div>
-                                ))}
-                            </div>
-                        </>  
-                    )
-                    }
-                    
-                    
-                </div>
-                <div className="flex flex-col gap-4">
-                    {messages.map((event) => (
-                        <div key={event.id}className={`${event.sender === "user"?"self-end bg-text-accent rounded-l-xl rounded-tr-xl":"self-start bg-bg-card rounded-r-xl rounded-tl-xl"} w-fit max-w-[70%] min-w-0 p-3 [overflow-wrap:anywhere]`}>
-                            <h5>{event.text}</h5>
-                        </div>
-                    ))}
-                
-                    {loading && (
-                        <div className="self-start bg-bg-card p-3 rounded-r-xl rounded-tl-xl">
-                            <h5>Gemini is thinking...</h5>
-                        </div>
-                    )}
-                </div>
+                    <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative max-sm:ml-[34%]">
+                        <div>
+                                
+                            {show &&(
+                                <>
+                                    <div className="glass_effect flex items-center mt-20 max-sm:flex-col max-sm:mt-0">
+                                        <img src={bot} alt="bot" className="w-50" />
+                                        <button>
+                                            <h2 className="max-sm:text-sm">{selectedProject==="All Projects"?"Hi! Im your AI Assistant.I can help you manage projects, track tasks, and improve your productivity. What would you like to know":`I'm ready to help you with ${selectedProject}`}</h2>
+                                        </button>
+                                    </div>
+                                    <div className="flex  justify-around mt-5 max-sm:flex-col max-sm:gap-5 max-sm:text-center">
+                                        {suggestions.map((text,index)=>(
+                                            <div key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer max-sm:p-1"><h2 className="max-sm:text-xs">{text}</h2></div>
+                                        ))}
+                                    </div>
+                                </>  
+                            )
+                            }
 
-                <div className="mt-auto flex justify-center pb-5 gap-6 max-sm:gap-0">
-                    <input className=" w-[90%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Ask anything about your workspace..." value={selectSuggestions} onChange={(e) => SetselectSuggestions(e.target.value)}/>
-                    <button onClick={handleSend} disabled={loading||!selectSuggestions.trim()} className="hover_animation cursor-pointer active:scale-80 disabled:opacity-50"><SendHorizonal size={35}/></button>
+
+                        </div>
+                        <div className="flex flex-col gap-4">
+                            {messages.map((event) => (
+                                <div key={event.id}className={`${event.sender === "user"?"self-end bg-text-accent rounded-l-xl rounded-tr-xl":"self-start bg-bg-card rounded-r-xl rounded-tl-xl"} w-fit max-w-[70%] min-w-0 p-3 [overflow-wrap:anywhere]`}>
+                                    <h5>{event.text}</h5>
+                                </div>
+                            ))}
+
+                            {loading && (
+                                <div className="self-start bg-bg-card p-3 rounded-r-xl rounded-tl-xl">
+                                    <h5>Gemini is thinking...</h5>
+                                </div>
+                            )}
+                        </div>
+                        
+                        <div className="mt-auto flex justify-center pb-5 gap-6 max-sm:gap-0">
+                            <input className=" w-[90%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Ask anything about your workspace..." value={selectSuggestions} onChange={(e) => SetselectSuggestions(e.target.value)}/>
+                            <button onClick={handleSend} disabled={loading||!selectSuggestions.trim()} className="hover_animation cursor-pointer active:scale-80 disabled:opacity-50"><SendHorizonal size={35}/></button>
+                        </div>
+                    </div>
                 </div>
-            </div>
+           </div>
+           <Side_bar/>
+           <Footer/>
         </div>
-        </>
     );
 }
 

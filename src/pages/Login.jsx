@@ -36,21 +36,24 @@ function Login(){
     }
     
     return(
-        <div className='flex p-[2%] justify-between min-w-0'>
-            <div className='flex flex-col gap-[10%]'>
+        <div className='flex p-[2%] justify-between min-w-0 max-sm:flex-col max-sm:p-5'>
+            <div className='flex flex-col gap-[10%] max-sm:gap-5'>
                 <h1>Project Management SaaS</h1>
-                <img src={Team} alt="Team" />
-                <h2>Plan.Organize.Achieve More</h2>
-                <h3>The Modern Way To Manage Your Project And Teams</h3>
+                <div className='max-sm:flex max-sm:gap-4'>
+                    <img src={Team} alt="Team" className='max-sm:w-40'/>
+                    <h2 className='max-sm:text-sm text-text-secondary'>Plan.Organize.Achieve More</h2>
+                </div>
+                
+                <h3 className='max-sm:text-xs text-text-secondary'>The Modern Way To Manage Your Project And Teams</h3>
             </div>
             <div>
-                <div className='flex justify-between gap-100'>
+                <div className='flex justify-between gap-100 max-sm:gap-0'>
                     <h2 className='border-b-2 border-text-accent'>Login</h2>
                     <Link to="/register"className='hover_animation'><h2>Register</h2></Link>
                 </div>
                 <form className='flex flex-col gap-8 mt-5' onSubmit={handleLogin}>
                     <h2>Welcome Back!</h2>
-                    <p>Sign in to continue to Trackflow</p>
+                    <p className='text-text-secondary'>Sign in to continue to Project Management SaaS</p>
                     <input type="email" required placeholder='Email' value={email} onChange={(e)=>setEmail(e.target.value)} className='bg-text-normal text-black p-3 rounded-sm'/>{/*required is an HTML attribute that makes an input field mandatory. */}
                     <input type="password" required placeholder='Password' value={password} onChange={(e)=>setPassword(e.target.value)} className='bg-text-normal text-black p-3 rounded-sm'/>
                     {message && <p>{message}</p>}

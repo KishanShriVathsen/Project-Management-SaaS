@@ -16,7 +16,7 @@ function App(){
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/Project" element={<ProtectedRoute><Project/></ProtectedRoute>}/>
-        <Route path="/Project_Details" element={<ProtectedRoute><Project_Details/></ProtectedRoute>}/>
+        <Route path="/Project_Details/:id" element={<Project_Details />} />
         <Route path="/Team" element={<ProtectedRoute><Team/></ProtectedRoute>}/>
         <Route path="/Tasks" element={<ProtectedRoute><Tasks/></ProtectedRoute>}/>
         <Route path="/Reports" element={<ProtectedRoute><Reports/></ProtectedRoute>}/>

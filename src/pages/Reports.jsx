@@ -5,6 +5,7 @@ import { Label } from "recharts";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
+import Footer from "../components/footer";
 function Reports(){
     const [projects, setProjects] = useState([]);
     const [tasks, setTasks] = useState([]);
@@ -115,96 +116,99 @@ useEffect(() => {
     
 
     return(
-        <>
-            <Side_bar/>
-            <Link to="/dashboard" className="flex items-center gap-2 mb-2 ">
-                    <ArrowLeft size={25}/>
-                    <p className="text-text-disabled">Back To DashBoard</p>
-                </Link>
-            <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-[34%]">
-            <h1>Reports & Analytics</h1>
-                
-            <div className="grid grid-cols-4 gap-5 max-sm:flex max-sm:flex-col">
-                {details.map((event,index)=>{
-                    return(
-                        <div key={index} className="glass_effect p-2 flex flex-col gap-3 justify-between">
-                            <event.icons size={25} className="text-indigo-400" />
-                            <h3>{event.name}</h3>
-                            <h2>{event.Number}</h2>
-                            <div className="flex gap-2 items-center">
-                                <ChartNoAxesCombined size={20}/>
-                                <p className="text-text-secondary">Live Data</p>
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-                <div className="grid grid-cols-[2fr_1fr] gap-5 max-sm:flex max-sm:flex-col">
-                    <div>
-                        <div className="glass_effect p-5 rounded-sm">
-                            <h2 className="text-lg font-semibold text-gray-100 mb-5">Tasks By Difficulty</h2>
-                            <div className="w-full h-75 flex justify-start">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart data={priorityData} margin={{ top: 20, right: 0, left: 0, bottom: 5 }}>
-                                    
-                                        <CartesianGrid strokeDasharray="3 3" stroke="#374151" vertical={false} />
-                                        <XAxis dataKey="priority" stroke="#9CA3AF" />
-                                        <YAxis stroke="#9CA3AF" allowDecimals={false} />
-                                        <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }}/>
-                                        <Bar dataKey="tasks" fill="#3B82F6" radius={[6, 6, 0, 0]} barSize={45} >
-                                            <LabelList dataKey="tasks" position="top" fill="#F9FAFB" fontSize={12} />
-                                        </Bar>
-                                    </BarChart>
-                                </ResponsiveContainer>
-                                                
-                            </div>
-    
-                        </div>
-    
-                    </div>
-                    <div className="glass_effect p-2">
-                        <h2 className="text-lg font-semibold mb-5">
-                            Project Overview
-                        </h2>
-                            <div className="w-full h-75">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <PieChart>
-                                        {loading ? (<p>Loading projects...</p>) : totalProjects === 0 ? (
-                                        <p className="text-center text-text-secondary mt-20">
-                                            No projects available. Create your first project!
-                                        </p>
-                                    ) : (
-                                        <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={isMobile ?45:65} outerRadius={isMobile ?75:105} label={({ cx, cy, midAngle, percent }) => {
-                                                const RADIAN = Math.PI / 180;
-                                                const radius = (65 + 105) / 2;
-                                                const x = cx + radius * Math.cos(-midAngle * RADIAN);
-                                                const y = cy + radius * Math.sin(-midAngle * RADIAN);
-                                                return (
-                                                    <text x={x} y={y} fill="#FFFFFF" textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight="600" > {(percent * 100).toFixed(0)}%</text>
-                                                );
-                                            }}
-                                            labelLine={false}>
-                                            <Label content={({ viewBox }) => { const { cx, cy } = viewBox;
-                                                return ( 
-                                                    <g> 
-                                                        <text  x={cx}  y={cy - 5}  textAnchor="middle"  fill="#F9FAFB"  fontSize="24"  fontWeight="bold" > {totalProjects} </text> 
-                                                        <text x={cx} y={cy + 17} textAnchor="middle" fill="#9CA3AF" fontSize="11" > Total Projects </text> 
-                                                    </g>
-                                                );
-                                            }}/>
-                                        </Pie>
-                                        )}
-                                        <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }} />
-                                        <Legend position="bottom" iconType="circle" wrapperStyle={{ color: "#D1D5DB", fontSize: "13px" }} />
-                                    </PieChart>
-                                </ResponsiveContainer>
-                            </div>
-                            </div>
-                        </div>
-                    
-            </div>
+        <div className="min-h-screen flex flex-col">
+            <div className="flex-1">
+            
+                <Link to="/dashboard" className="flex items-center gap-2 mb-2 ">
+                        <ArrowLeft size={25}/>
+                        <p className="text-text-disabled">Back To DashBoard</p>
+                    </Link>
+                <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-[34%]">
+                <h1>Reports & Analytics</h1>
 
-        </>
+                <div className="grid grid-cols-4 gap-5 max-sm:flex max-sm:flex-col">
+                    {details.map((event,index)=>{
+                        return(
+                            <div key={index} className="glass_effect p-2 flex flex-col gap-3 justify-between">
+                                <event.icons size={25} className="text-indigo-400" />
+                                <h3>{event.name}</h3>
+                                <h2>{event.Number}</h2>
+                                <div className="flex gap-2 items-center">
+                                    <ChartNoAxesCombined size={20}/>
+                                    <p className="text-text-secondary">Live Data</p>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+                    <div className="grid grid-cols-[2fr_1fr] gap-5 max-sm:flex max-sm:flex-col">
+                        <div>
+                            <div className="glass_effect p-5 rounded-sm">
+                                <h2 className="text-lg font-semibold text-gray-100 mb-5">Tasks By Difficulty</h2>
+                                <div className="w-full h-75 flex justify-start">
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <BarChart data={priorityData} margin={{ top: 20, right: 0, left: 0, bottom: 5 }}>
+
+                                            <CartesianGrid strokeDasharray="3 3" stroke="#374151" vertical={false} />
+                                            <XAxis dataKey="priority" stroke="#9CA3AF" />
+                                            <YAxis stroke="#9CA3AF" allowDecimals={false} />
+                                            <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }}/>
+                                            <Bar dataKey="tasks" fill="#3B82F6" radius={[6, 6, 0, 0]} barSize={45} >
+                                                <LabelList dataKey="tasks" position="top" fill="#F9FAFB" fontSize={12} />
+                                            </Bar>
+                                        </BarChart>
+                                    </ResponsiveContainer>
+
+                                </div>
+                
+                            </div>
+                
+                        </div>
+                        <div className="glass_effect p-2">
+                            <h2 className="text-lg font-semibold mb-5">
+                                Project Overview
+                            </h2>
+                                <div className="w-full h-75">
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <PieChart>
+                                            {loading ? (<p>Loading projects...</p>) : totalProjects === 0 ? (
+                                            <p className="text-center text-text-secondary mt-20">
+                                                No projects available. Create your first project!
+                                            </p>
+                                        ) : (
+                                            <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={isMobile ?45:65} outerRadius={isMobile ?75:105} label={({ cx, cy, midAngle, percent }) => {
+                                                    const RADIAN = Math.PI / 180;
+                                                    const radius = (65 + 105) / 2;
+                                                    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                                                    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                                                    return (
+                                                        <text x={x} y={y} fill="#FFFFFF" textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight="600" > {(percent * 100).toFixed(0)}%</text>
+                                                    );
+                                                }}
+                                                labelLine={false}>
+                                                <Label content={({ viewBox }) => { const { cx, cy } = viewBox;
+                                                    return ( 
+                                                        <g> 
+                                                            <text  x={cx}  y={cy - 5}  textAnchor="middle"  fill="#F9FAFB"  fontSize="24"  fontWeight="bold" > {totalProjects} </text> 
+                                                            <text x={cx} y={cy + 17} textAnchor="middle" fill="#9CA3AF" fontSize="11" > Total Projects </text> 
+                                                        </g>
+                                                    );
+                                                }}/>
+                                            </Pie>
+                                            )}
+                                            <Tooltip contentStyle={{ backgroundColor: "#1F2937", border: "1px solid #374151", borderRadius: "8px", color: "#F9FAFB" }} />
+                                            <Legend position="bottom" iconType="circle" wrapperStyle={{ color: "#D1D5DB", fontSize: "13px" }} />
+                                        </PieChart>
+                                    </ResponsiveContainer>
+                                </div>
+                            </div>
+                    </div>
+                                        
+                </div>
+            </div>
+            <Side_bar/>
+            <Footer/>
+        </div>
     );
 }
 

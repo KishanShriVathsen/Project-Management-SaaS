@@ -4,6 +4,7 @@ import {LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer} fr
 import { useEffect,useState } from "react";
 import { supabase } from "../supabaseClient";
 import {useNavigate } from "react-router-dom";
+import Footer from "../components/footer";
 function Dashboard(){
     const navigate=useNavigate();
     const [chartData, setChartData] = useState([]);
@@ -237,7 +238,8 @@ function Dashboard(){
 
         },[navigate]);
         return(
-            <>
+            <div className="min-h-screen">
+            
             <div className="flex justify-center items-center mt-2  h-[10vh]">
                 <div className="flex-3 flex justify-end max-sm:justify-start max-sm:p-2">
                     <input className="w-[70%] glass_effect p-2 rounded-sm  hover_animation max-sm:w-full " placeholder="Search Anything"/>
@@ -363,7 +365,8 @@ function Dashboard(){
                 </div>  
             </div>
             <Side_bar/>
-        </>
+            <Footer/>
+        </div>
         );
 }
 

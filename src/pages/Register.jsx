@@ -48,15 +48,17 @@ function Register(){
         }
     }
     return(
-        <div className='flex p-[2%] justify-between min-w-0'>
-            <div className='flex flex-col gap-[10%]'>
+        <div className='flex p-[2%] justify-between min-w-0 max-sm:flex-col max-sm:p-5'>
+            <div className='flex flex-col gap-[10%] max-sm:gap-8'>
                 <h1>Project Management SaaS</h1>
-                <img src={Team} alt="Team" />
-                <h2>Plan.Organize.Achieve More</h2>
-                <h3>The Modern Way To Manage Your Project And Teams</h3>
+                <div className='max-sm:flex max-sm:gap-4'>
+                    <img src={Team} alt="Team" className='max-sm:w-40'/>
+                    <h2 className='max-sm:text-sm text-text-secondary'>Plan.Organize.Achieve More</h2>
+                </div>
+                <h3 className='max-sm:text-xs text-text-secondary'>The Modern Way To Manage Your Project And Teams</h3>
             </div>
-            <div className='flex flex-col gap-[5%]'>
-                <div className='flex justify-between gap-100'>
+            <div className='flex flex-col gap-[5%] max-sm:mt-10'>
+                <div className='flex justify-between gap-100 max-sm:gap-0'>
                     <Link to="/" className='hover_animation'><h2>Login</h2></Link>
                     <h2 className='border-b-2 border-text-accent'>Register</h2>
                 </div>
@@ -65,9 +67,6 @@ function Register(){
                     <input type="email" required placeholder='Email' value={email} onChange={(e)=>setEmail(e.target.value)} className='bg-text-normal text-black p-3 rounded-sm'/>
                     <input type="password" required placeholder='Password'value={password} onChange={(e)=>setPassword(e.target.value)} className='bg-text-normal text-black p-3 rounded-sm'/>
                     <input type="password" required placeholder='Re-Enter Your Password' value={confirmPassword} onChange={(e)=>setConfirmPassword(e.target.value)} className='bg-text-normal text-black p-3 rounded-sm'/>
-                    <div>
-                        <p className='text-text-accent'>Forgot Password?</p>
-                    </div>
                     
                    <div className='bg-text-accent text-white p-2 rounded-sm  hover_animation text-center'><button type='submit' disabled={loading}>{loading ?"Creating Account...":"Create Account"}</button></div> 
                 </form>
