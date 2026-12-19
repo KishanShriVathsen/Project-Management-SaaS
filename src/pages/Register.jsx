@@ -70,6 +70,12 @@ function Register(){
                     
                    <div className='bg-text-accent text-white p-2 rounded-sm  hover_animation text-center'><button type='submit' disabled={loading}>{loading ?"Creating Account...":"Create Account"}</button></div> 
                 </form>
+                {message && (
+                    <div className="bg-green-500/10 border border-green-500/30 
+                                    text-green-400 p-3 rounded-sm text-sm mt-3">
+                        <p>{message}</p>
+                    </div>
+                )}
             </div>
         </div>
     )
