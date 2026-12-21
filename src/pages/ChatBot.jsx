@@ -28,21 +28,26 @@ function ChatBot(){
     }, []);
     async function handleSend() {
         const currentMessage=selectSuggestions.trim();
+        if (!currentMessage||loading) return;
         const currentProject=projects.find((project)=>project.name===selectedProject);
         const projectContext=selectedProject==="All Projects"?projects:currentProject;
         // Get saved tasks from localStorage
-        const savedTasks = localStorage.getItem("tasks");
-        
-        const allTasks = savedTasks ? JSON.parse(savedTasks) : [];
+        // Get saved tasks from Supabase
+        const { data: allTasks, error: taskError } = await supabase
+            .from("tasks")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (taskError) {
+            console.log("Task Fetch Error:", taskError.message);
+            return;
+        }
         
         // Get tasks based on selected project
         const taskContext =
             selectedProject==="All Projects"?allTasks:allTasks.filter(
-                    (task)=>task.project===selectedProject
+                    (task) => task.project_id === currentProject?.id
                 );
-            
-            if (!currentMessage||loading) return;
-            
             // Display user's message
             setMessages(prev=>[...prev,{
                 id: Date.now(),
