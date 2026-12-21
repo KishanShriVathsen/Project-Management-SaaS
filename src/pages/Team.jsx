@@ -124,8 +124,8 @@ function Team(){
     return(
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
-                <div className="flex justify-between max-sm:mt-3 max-sm:p-2">
-                    <div className="mt-2">
+                <div className="flex justify-end  max-sm:mt-3 max-sm:p-2 ">
+                    <div className="mt-2 mr-5">
                         <button className="bg-text-accent p-2 rounded-sm">+ Invite Member</button>
                     </div>
                 </div>
