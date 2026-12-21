@@ -1,6 +1,6 @@
 import Team from '../assets/Team.png';
 import Google from '../assets/Google.png';
-import GitHub from '../assets/GitHub.png';
+import GitHub from '../assets/Github.png';
 import { Link,useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { supabase } from '../supabaseClient';
