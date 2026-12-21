@@ -17,7 +17,6 @@ function Project_Details(){
             const {data,error}=await supabase.from("projects").select("*").eq("id", id).single();
 
             if (error) {
-                console.log(error.message);
                 setLoading(false);
                 return;
             }
@@ -38,18 +37,12 @@ function Project_Details(){
                 .select("*")
                 .eq("project_id", id)
                 .order("created_at", { ascending: false });
-                console.log("Current Project ID:", id);
-                console.log("Task Fetch Error:", error);
-                console.log("Fetched Tasks:", data);
-
             if (error) {
-                console.log(error.message);
                 setTaskLoading(false);
                 return;
             }
 
-            setTasks(data);
-            console.log("Project Tasks:", data);
+            setTasks(data); 
             setTaskLoading(false);
         }
 
