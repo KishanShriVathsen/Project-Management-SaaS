@@ -1,39 +1,54 @@
 import Side_bar from "../components/Side_bar";
 import bot from "../assets/bot.png";
-import { useState } from "react";
+import { useState ,useEffect} from "react";
 import { SendHorizonal } from "lucide-react";
 import Footer from "../components/footer";
+import { supabase } from "../supabaseClient";
 function ChatBot(){
     const[selectedProject,setSelectedProject]=useState("All Projects");
-    const [projects, setProjects] = useState(() => {
-    const savedProjects = localStorage.getItem("projects");
-    return savedProjects ? JSON.parse(savedProjects) : [];
-    });
+    const [projects, setProjects] = useState([]);
     const suggestions=selectedProject==="All Projects"?["Show My Tasks", "Summarize Workspace", "New Idea"]:["Show Project Tasks", "Summarize Project", "Project Suggestions"];
     const [selectSuggestions,SetselectSuggestions]=useState("");
-async function handleSend() {
-    const currentMessage=selectSuggestions.trim();
-    const currentProject=projects.find((project)=>project.name===selectedProject);
-    const projectContext=selectedProject==="All Projects"?projects:currentProject;
-    // Get saved tasks from localStorage
-    const savedTasks = localStorage.getItem("tasks");
-    
-    const allTasks = savedTasks ? JSON.parse(savedTasks) : [];
-    
-    // Get tasks based on selected project
-    const taskContext =
-        selectedProject==="All Projects"?allTasks:allTasks.filter(
-                (task)=>task.project===selectedProject
-            );
+    useEffect(() => {
+    async function FetchProjects() {
+        const { data, error } = await supabase
+            .from("projects")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            console.log(error.message);
+            return;
+        }
+
+        setProjects(data);
+    }
+
+    FetchProjects();
+    }, []);
+    async function handleSend() {
+        const currentMessage=selectSuggestions.trim();
+        const currentProject=projects.find((project)=>project.name===selectedProject);
+        const projectContext=selectedProject==="All Projects"?projects:currentProject;
+        // Get saved tasks from localStorage
+        const savedTasks = localStorage.getItem("tasks");
         
-        if (!currentMessage||loading) return;
+        const allTasks = savedTasks ? JSON.parse(savedTasks) : [];
         
-        // Display user's message
-        setMessages(prev=>[...prev,{
-            id: Date.now(),
-            text: currentMessage,
-            sender: "user"
-        }]);
+        // Get tasks based on selected project
+        const taskContext =
+            selectedProject==="All Projects"?allTasks:allTasks.filter(
+                    (task)=>task.project===selectedProject
+                );
+            
+            if (!currentMessage||loading) return;
+            
+            // Display user's message
+            setMessages(prev=>[...prev,{
+                id: Date.now(),
+                text: currentMessage,
+                sender: "user"
+            }]);
 
     SetselectSuggestions("");
     SetShow(false);

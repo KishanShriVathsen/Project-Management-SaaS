@@ -203,7 +203,7 @@ function Tasks(){
                                     <div  key={event.id} className="bg-black  relative rounded-2xl p-5 flex flex-col gap-5 max-sm:p-2">
                                         <div className="  flex  justify-between">
                                             <h2>{event.title}</h2>
-                                            <div className="glass_effect cursor-pointer flex justify-center items-center p-0.5">
+                                            <div className="glass_effect cursor-pointer flex justify-center items-center p-0.5 h-10">
                                                 <button onClick={()=>setTask_Menu(Task_Menu===event.id?null:event.id)}><MoreVertical size={25}/></button>
                                             </div>
                                         </div>

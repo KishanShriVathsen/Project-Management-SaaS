@@ -7,6 +7,13 @@ import Footer from "../components/footer";
 
 function Project(){
     const [projects,SetProject]=useState([]);
+    function FormatDate(date){
+    if(!date) return "No Due Date";
+
+    const [year,month,day] = date.split("-");
+
+    return `${day}-${month}-${year}`;
+}
 
     useEffect(()=>{
         async function FetchProjects() {
@@ -227,7 +234,7 @@ function Project(){
                                         <div className="bg-text-accent h-full rounded-2xl transition-all duration-500" style={{width:`${event.progress}%`}}>
                                         </div>
                                     </div>
-                                    <p className="flex justify-end px-5">{event.due_date}</p>
+                                    <p className="flex justify-end px-5">{FormatDate(event.due_date)}</p>
                                 </div>
                             </Link>
                             
