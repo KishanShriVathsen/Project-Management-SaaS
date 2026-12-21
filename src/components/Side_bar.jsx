@@ -4,7 +4,7 @@ import { supabase } from "../supabaseClient";
 import { useState } from "react";
 function Side_bar(){
     const navigate = useNavigate();
-    const [show,SetShow]=useState(false);
+    const [show,SetShow]=useState(true);
     async function handleLogout() {
         const {error}=await supabase.auth.signOut();
     
@@ -18,7 +18,7 @@ function Side_bar(){
     return(
         <>
             {!show&&(
-                <button  onClick={()=>SetShow(true)} className="fixed top-100 left-1 z-50 hover_animation cursor-pointer glass_effect h-30 p-0.5 flex items-center">
+                <button  onClick={()=>SetShow(true)} className="fixed top-100 left-1 z-50 hover_animation cursor-pointer glass_effect h-30 p-0.5  hidden max-sm:flex max-sm:items-center">
                     <ChevronRight size={25} />
                 </button>
                 
