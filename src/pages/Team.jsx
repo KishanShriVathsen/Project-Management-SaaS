@@ -134,7 +134,7 @@ function Team(){
                     </div>
                 </div>
         
-                <div className="p-5 grid grid-cols-3 ml-[20%] gap-5  max-sm:flex max-sm:flex-col max-sm:items-center max-sm:ml-[34%] max-sm:p-2">
+                <div className="p-5 grid grid-cols-3 ml-[20%] gap-5  max-sm:flex max-sm:flex-col max-sm:items-center max-sm:ml-5 max-sm:p-2">
                     {teamDetails.map((event,index)=>{
                         return(
                             <div key={event.id} className="glass_effect p-5 flex flex-col gap-5 w-[90%] hover_animation relative">

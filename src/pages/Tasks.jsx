@@ -193,7 +193,7 @@ function Tasks(){
     return(
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
-                <div className="ml-[20%] flex flex-col gap-5 px-5 mt-5 max-sm:ml-[34%]">
+                <div className="ml-[20%] flex flex-col gap-5 px-5 mt-5 max-sm:ml-5">
                 <div className="text-center"><h1>Tasks Board</h1></div>
                 <div className="grid grid-cols-3 gap-5 max-sm:grid-cols-1 max-sm:gap-15">
                         <div className="glass_effect p-5 flex flex-col gap-5">
@@ -318,7 +318,7 @@ function Tasks(){
 
                     {DeleteConfirm && (
                         <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50">
-                            <div className="glass_effect p-6 rounded-xl w-[40%] flex flex-col gap-5">
+                            <div className="glass_effect p-6 rounded-xl w-[90%] flex flex-col gap-5">
                                 <h2>Delete Task?</h2>
                                 <p>Are you sure you want to delete this task?</p>
                                 <div className="flex justify-end gap-3">

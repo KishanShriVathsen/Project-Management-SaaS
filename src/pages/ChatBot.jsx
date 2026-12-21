@@ -105,10 +105,10 @@ function ChatBot(){
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
         
-                <div className="min-h-0">
-                    <div className="flex gap-5 w-full mt-5  justify-center">
+                <div className="h-[85vh]">
+                    <div className="flex gap-5 w-full mt-5  justify-center px-2">
                                 <h1>Ai Assistant</h1>
-                                <select value={selectedProject} onChange={(e)=>setSelectedProject(e.target.value)}>
+                                <select value={selectedProject} onChange={(e)=>setSelectedProject(e.target.value)} className="bg-bg-card h-10 p-2 rounded-sm">
                                     <option value="All Projects" className="bg-bg-card">All Projects</option>
                                     {projects.map((project,index)=>(
                                         <option key={index} value={project.name} className="bg-bg-card">
@@ -117,7 +117,7 @@ function ChatBot(){
                                     ))}
                                 </select>
                             </div>
-                    <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative max-sm:ml-[34%]">
+                    <div className="ml-[20%] flex flex-col gap-5 p-5  min-h-screen relative max-sm:ml-5">
                         <div>
                                 
                             {show &&(
@@ -128,9 +128,9 @@ function ChatBot(){
                                             <h2 className="max-sm:text-sm">{selectedProject==="All Projects"?"Hi! Im your AI Assistant.I can help you manage projects, track tasks, and improve your productivity. What would you like to know":`I'm ready to help you with ${selectedProject}`}</h2>
                                         </button>
                                     </div>
-                                    <div className="flex  justify-around mt-5 max-sm:flex-col max-sm:gap-5 max-sm:text-center">
+                                    <div className="flex  justify-around mt-5  max-sm:gap-2 max-sm:text-center max-sm:grid max-sm:grid-cols-3">
                                         {suggestions.map((text,index)=>(
-                                            <div key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer max-sm:p-1"><h2 className="max-sm:text-xs">{text}</h2></div>
+                                            <button key={index} onClick={()=>SetselectSuggestions(text)} className="bg-text-accent p-2 rounded-sm hover_animation cursor-pointer max-sm:p-1"><h2 className="max-sm:text-xs">{text}</h2></button>
                                         ))}
                                     </div>
                                 </>  
@@ -139,7 +139,7 @@ function ChatBot(){
 
 
                         </div>
-                        <div className="flex flex-col gap-4">
+                        <div className="flex flex-col gap-4 ">
                             {messages.map((event) => (
                                 <div key={event.id}className={`${event.sender === "user"?"self-end bg-text-accent rounded-l-xl rounded-tr-xl":"self-start bg-bg-card rounded-r-xl rounded-tl-xl"} w-fit max-w-[70%] min-w-0 p-3 [overflow-wrap:anywhere]`}>
                                     <h5>{event.text}</h5>
@@ -153,7 +153,7 @@ function ChatBot(){
                             )}
                         </div>
                         
-                        <div className="mt-auto flex justify-center pb-5 gap-6 max-sm:gap-0">
+                        <div className="mt-auto flex justify-center pb-35 gap-6 max-sm:gap-2">
                             <input className=" w-[90%] glass_effect p-2 rounded-sm  hover_animation " placeholder="Ask anything about your workspace..." value={selectSuggestions} onChange={(e) => SetselectSuggestions(e.target.value)}/>
                             <button onClick={handleSend} disabled={loading||!selectSuggestions.trim()} className="hover_animation cursor-pointer active:scale-80 disabled:opacity-50"><SendHorizonal size={35}/></button>
                         </div>

@@ -1,5 +1,5 @@
 import Side_bar from "../components/Side_bar";
-import { File,ChartNoAxesCombined,ArrowLeft,FolderKanban,ListChecks,Clock } from "lucide-react";
+import { ChartNoAxesCombined,ArrowLeft,FolderKanban,ListChecks,Clock } from "lucide-react";
 import {PieChart,Pie,Tooltip,ResponsiveContainer,Legend,BarChart,Bar,XAxis,YAxis,CartesianGrid,LabelList} from "recharts";
 import { Label } from "recharts";
 import { Link } from "react-router-dom";
@@ -119,14 +119,14 @@ useEffect(() => {
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
             
-                <Link to="/dashboard" className="flex items-center gap-2 mb-2 ">
+                <Link to="/dashboard" className="flex items-center gap-2 mt-5 ">
                         <ArrowLeft size={25}/>
                         <p className="text-text-disabled">Back To DashBoard</p>
-                    </Link>
-                <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-[34%]">
+                </Link>
+                <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-5">
                 <h1>Reports & Analytics</h1>
 
-                <div className="grid grid-cols-4 gap-5 max-sm:flex max-sm:flex-col">
+                <div className="grid grid-cols-4 gap-5 max-sm:grid max-sm:grid-cols-2">
                     {details.map((event,index)=>{
                         return(
                             <div key={index} className="glass_effect p-2 flex flex-col gap-3 justify-between">
@@ -134,7 +134,7 @@ useEffect(() => {
                                 <h3>{event.name}</h3>
                                 <h2>{event.Number}</h2>
                                 <div className="flex gap-2 items-center">
-                                    <ChartNoAxesCombined size={20}/>
+                                    <ChartNoAxesCombined size={20} className="text-text-disabled"/>
                                     <p className="text-text-secondary">Live Data</p>
                                 </div>
                             </div>
@@ -176,7 +176,7 @@ useEffect(() => {
                                                 No projects available. Create your first project!
                                             </p>
                                         ) : (
-                                            <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={isMobile ?45:65} outerRadius={isMobile ?75:105} label={({ cx, cy, midAngle, percent }) => {
+                                            <Pie data={projectData} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={isMobile ?45:65} outerRadius={isMobile ?65:105} label={({ cx, cy, midAngle, percent }) => {
                                                     const RADIAN = Math.PI / 180;
                                                     const radius = (65 + 105) / 2;
                                                     const x = cx + radius * Math.cos(-midAngle * RADIAN);

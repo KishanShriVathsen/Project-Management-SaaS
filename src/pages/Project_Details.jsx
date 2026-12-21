@@ -63,10 +63,10 @@ function Project_Details(){
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
 
-                <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-[34%]">
+                <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-5">
                     <div className="border-b-2">
-                        <div className="flex gap-5 items-center">
-                            <File size={100}/>
+                        <div className="flex  gap-5 items-center">
+                            <File size={130}/>
                             <div>
                                 <h1>{project.name}</h1>
                                 <p className="text-text-secondary">{project.description}</p>

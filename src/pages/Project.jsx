@@ -142,7 +142,7 @@ function Project(){
             <div className="flex-1">
 
            
-            <div className="flex justify-center items-center mt-2  h-[10vh]">
+            <div className="flex justify-center items-center mt-2  h-[10vh] max-sm:ml-5">
                     <div className="flex-3 flex justify-end max-sm:justify-start max-sm:p-2">
                         <input className="w-[70%] glass_effect p-2 rounded-sm  hover_animation max-sm:w-full " placeholder="Search Anything"/>
                     </div>
@@ -152,8 +152,8 @@ function Project(){
                         <div className="w-15 h-15 bg-text-accent rounded-full flex justify-center items-center hover_animation"><h1>y</h1></div>
                     </div>
             </div>
-            <div className="ml-[20%] flex flex-col gap-5 px-5 max-sm:ml-[34%]">
-                <div className="flex justify-between items-center">
+            <div className="ml-[20%] flex flex-col gap-5 px-5 max-sm:ml-5">
+                <div className="flex justify-between items-center gap-5">
                     <div>
                         <h1>Project</h1>
                         <p>Manage All Your Project In One Place</p>
