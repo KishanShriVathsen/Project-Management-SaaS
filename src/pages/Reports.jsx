@@ -118,11 +118,6 @@ useEffect(() => {
     return(
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
-            
-                <Link to="/dashboard" className="flex items-center gap-2 mt-5 ">
-                        <ArrowLeft size={25}/>
-                        <p className="text-text-disabled">Back To DashBoard</p>
-                </Link>
                 <div className="ml-[20%] flex flex-col gap-5 p-5 max-sm:ml-5">
                 <h1>Reports & Analytics</h1>
 

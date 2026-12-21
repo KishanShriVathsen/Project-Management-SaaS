@@ -125,10 +125,6 @@ function Team(){
         <div className="min-h-screen flex flex-col">
             <div className="flex-1">
                 <div className="flex justify-between max-sm:mt-3 max-sm:p-2">
-                    <Link to="/dashboard" className="flex items-center gap-2 mb-2 ">
-                        <ArrowLeft size={25}/>
-                        <p className="text-text-disabled">Back To DashBoard</p>
-                    </Link>
                     <div className="mt-2">
                         <button className="bg-text-accent p-2 rounded-sm">+ Invite Member</button>
                     </div>
