@@ -2,7 +2,6 @@ import Side_bar from "../components/Side_bar";
 import bot from "../assets/bot.png";
 import { useState ,useEffect} from "react";
 import { SendHorizonal } from "lucide-react";
-import Footer from "../components/footer";
 import { supabase } from "../supabaseClient";
 function ChatBot(){
     const[selectedProject,setSelectedProject]=useState("All Projects");
@@ -166,7 +165,6 @@ function ChatBot(){
                 </div>
            </div>
            <Side_bar/>
-           <Footer/>
         </div>
     );
 }
